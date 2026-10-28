@@ -1,0 +1,137 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Phone from "@/components/Phone";
+import { church, pastor, scheduleConfirmed, services } from "@/lib/site";
+import { fmtDay, fmtTime, upcoming } from "@/lib/schedule";
+
+export const metadata: Metadata = {
+  title: "Visit",
+  description: `Service times, directions and what to expect at ${church.name} in ${church.city}, Georgia.`,
+};
+
+export default function VisitPage() {
+  const soon = upcoming(6);
+  const hasStreet = Boolean(church.street);
+  const mapQuery = hasStreet
+    ? `${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`
+    : `${church.city}, ${church.stateCode} ${church.zip}`;
+
+  return (
+    <>
+      <section className="wall px-4 py-16 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="display text-[clamp(2.6rem,9vw,5.5rem)] text-ink">Come and worship</h1>
+          <p className="mt-5 max-w-2xl text-[1.1rem] leading-relaxed text-ink/80">
+            About thirty-five people worship here on a Sunday. You will be noticed, and you will be glad you came.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6" data-reveal>
+        <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">The week</h2>
+        <ul className="mt-8 divide-y divide-ink/15 border-y-2 border-ink/15">
+          {services.map((s) => (
+            <li key={s.id} className="py-5">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="display text-[clamp(1.4rem,4vw,2.1rem)] text-ink">{s.name}</span>
+                <span className="time text-[clamp(1.05rem,3vw,1.4rem)] text-rose-deep">
+                  {s.rule} · {fmtTime(s.time24)}
+                </span>
+              </div>
+              <p className="mt-1 text-ink/70">{s.note}</p>
+            </li>
+          ))}
+        </ul>
+
+        {!scheduleConfirmed && (
+          <p className="mt-8 max-w-2xl border-l-4 border-rose pl-4 text-[1.02rem] leading-relaxed text-ink/75">
+            These times have not been confirmed by the church yet — they are a starting point, not a promise. Please{" "}
+            <Phone className="underline decoration-rose underline-offset-4" fallback="call the church" /> before you
+            come.
+          </p>
+        )}
+      </section>
+
+      {soon.length > 0 && (
+        <section className="border-y-2 border-ink/15 bg-cream" data-reveal>
+          <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+            <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">What’s coming up</h2>
+            <p className="mt-3 text-ink/70">
+              This list fills itself in from the service times and from anything added to the calendar. Dated events
+              drop off by themselves once they are over.
+            </p>
+            <ul className="mt-8 space-y-4">
+              {soon.map((e, i) => (
+                <li key={`${e.date}-${e.title}-${i}`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="time w-full shrink-0 text-rose-deep sm:w-52">
+                    {fmtDay(e.date, { weekday: "short", month: "short", day: "numeric" })}
+                    {e.time24 && e.time24 !== "00:00" ? ` · ${fmtTime(e.time24)}` : ""}
+                  </span>
+                  <span className="display text-[clamp(1.2rem,3.4vw,1.6rem)] text-ink">{e.title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6" data-reveal>
+        <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">Where we are</h2>
+
+        {hasStreet ? (
+          <p className="time mt-4 text-[1.15rem] text-ink/85">
+            {church.streetNumber} {church.street}, {church.city}, {church.stateCode} {church.zip}
+          </p>
+        ) : (
+          <p className="mt-4 max-w-2xl border-l-4 border-rose pl-4 text-[1.05rem] leading-relaxed text-ink/80">
+            The church’s street address is not on this page yet — the only address we had was the mailing one. Send it
+            over and the map below will point at the door. Mail goes to{" "}
+            <span className="time">
+              {church.poBox}, {church.city}, {church.stateCode} {church.zip}
+            </span>
+            .
+          </p>
+        )}
+
+        <div className="mt-8 overflow-hidden rounded-sm border-2 border-ink/15">
+          <iframe
+            title={`Map of ${church.city}, Georgia`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
+            className="h-[320px] w-full sm:h-[420px]"
+            loading="lazy"
+          />
+        </div>
+
+        <p className="mt-6 text-[1.05rem] text-ink/80">
+          Call ahead and someone will meet you:{" "}
+          <Phone className="underline decoration-rose underline-offset-4" fallback="call the church" />
+        </p>
+      </section>
+
+      <section className="border-t-2 border-ink/15" data-reveal>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
+          <img
+            src="/photos/pastor-dee-pulpit.jpg"
+            alt="Pastor Dee at the pulpit in a white jacket, singing into a microphone, with the church's rose banner reading We Have Come This Far By Faith on the wall behind her."
+            className="unbox w-full rounded-sm"
+            width={1280}
+            height={720}
+          />
+          <div>
+            <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">What to expect</h2>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
+              One room, cream walls, a chandelier, and the banner on the wall. Singing starts things off — often{" "}
+              {pastor.called} herself. Then the Word, then prayer. Nobody will put you on the spot.
+            </p>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
+              Come as you are. Some dress up, some don’t.
+            </p>
+            <Link href="/contact" className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]">
+              Tell us you’re coming
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

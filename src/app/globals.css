@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
-/* TODO(demo) colours from THEIR logo, sign, building or old site. */
+/*
+ * Colours are taken off the one thing hanging in their sanctuary: the
+ * hand-lettered banner behind the pulpit. Dusty rose cloth, dark maroon
+ * lettering, cream stars — against cream plaster walls and warm oak trim.
+ */
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --accent: #444444;
+  --paper: #f8f2e7; /* the plaster walls */
+  --ink: #3b1f1a; /* the banner lettering */
+  --rose: #c9736c; /* the banner cloth */
+  --rose-deep: #8e2b26; /* the banner lettering where it is thickest */
+  --oak: #a8642f; /* the riser and the communion table */
+  --cream: #fffaf1; /* the stars */
+  --accent: var(--rose-deep);
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-oak: var(--oak);
+  --color-cream: var(--cream);
   --color-accent: var(--accent);
   /* Set by next/font/local variables in layout.tsx */
   --font-display: var(--font-display, ui-serif, Georgia, serif);
@@ -33,6 +45,49 @@ body {
   .time {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Staatliches is a caps face; it needs air between letters at small sizes. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+  }
+
+  /*
+   * THE BANNER. This is the concept: their own sign, redrawn. Rose cloth,
+   * maroon lettering, a row of cream stars down each side, and the white
+   * strip along the bottom with the ministry name on it — the way it hangs
+   * on the wall behind Pastor Dee in every video they have posted.
+   */
+  .banner {
+    background: linear-gradient(177deg, #d08880 0%, var(--rose) 45%, #bd655e 100%);
+    box-shadow: 0 18px 40px -22px rgba(59, 31, 26, 0.75), inset 0 1px 0 rgba(255, 250, 241, 0.3);
+  }
+
+  /* The plaster wall the banner hangs on. */
+  .wall {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #fffdf8 0%, var(--paper) 55%, #efe5d4 100%);
+  }
+
+  /* A sermon title set like a line on a revival bill. */
+  .bill-line {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+    line-height: 1.02;
+  }
+
+  /*
+   * Their photos are frames from their own phone videos, letterboxed to
+   * 16:9 by YouTube. Cropping to 4:3 with object-fit drops the black bars
+   * without touching the file (and without ever upscaling it).
+   */
+  .unbox {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
   }
 
   /* Scroll reveals. Content is visible without JavaScript. */

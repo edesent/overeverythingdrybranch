@@ -2,12 +2,21 @@
  * Everything a pastor or volunteer is likely to change lives in this file:
  * service times, special events, giving, address and links.
  *
- * Sources: TODO(demo) list where each fact came from (their Facebook page,
- * their old site, the grant request form, Google Maps, a news article...).
+ * Sources:
+ *  - Small Church Grant request form, 18 Oct 2026 (what they asked for, phone,
+ *    PO Box, attendance, "End of year revival, first Friday in December 2026").
+ *  - Their old site christovereverythingministry.com, recovered from the
+ *    Wayback Machine capture of 27 Sep 2024 (the domain has since lapsed):
+ *    founding date, tagline, Pastor Dee's bio, the statement of faith, the
+ *    gmail address and the Facebook link.
+ *  - Their YouTube channel, youtube.com/@prophetessdee.ministry (27 videos):
+ *    every sermon title and video id below, and both photos.
+ *
+ * NOT confirmed yet — see "Confirm with the church" in README.md:
+ * the street address, the service times, and the revival dates.
  */
 
-// TODO(demo) the demo's own subdomain, e.g. https://gracechapel.elijahdesent.com
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://SLUG.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://overeverythingdrybranch.elijahdesent.com";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
@@ -16,41 +25,50 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://SLUG.elijahd
 export const isDemo = /(\.dfd\.llc|\.vercel\.app|\.elijahdesent\.com)$/.test(new URL(siteUrl).hostname);
 
 /** The church's own time zone. Every "today" and "next service" is worked out here. */
-export const TZ = "America/New_York"; // TODO(demo)
+export const TZ = "America/New_York";
 
 export const church = {
-  name: "TODO(demo) full name, exactly as the church writes it",
-  short: "TODO(demo) short name",
+  name: "Christ Over Everything Ministry",
+  short: "Christ Over Everything",
+  /** No street address is public anywhere — only the PO Box. Ask Pastor Dee. */
   street: "",
   streetNumber: "",
-  city: "",
-  stateCode: "",
-  state: "",
-  zip: "",
-  /** Their own words: a line from their Facebook intro, sign, flyer or old site. */
-  welcome: "",
-  /**
-   * The church phone, base64'd so it never sits in the HTML for scrapers:
-   * `printf 5551234567 | base64`. Rendered by components/Phone.tsx.
-   * Never type the digits into a page.
-   */
-  phoneB64: "",
+  city: "Dry Branch",
+  stateCode: "GA",
+  state: "Georgia",
+  zip: "31020",
+  poBox: "PO Box 153",
+  /** Their own banner, hand-lettered, hanging behind the pulpit. */
+  welcome: "We have come this far by faith",
+  /** Their old site's own line for what the ministry is for. */
+  tagline: "Encouragement, Inspiration, and Motivation",
+  founded: "September 2019",
+  phoneB64: "NzA2ODcyNTU3OQ==",
+  /** Blank until we have the street address — /visit falls back to the town. */
   mapsUrl: "",
-  facebook: "",
-  youtube: "",
+  facebook: "https://www.facebook.com/prophetessdee.ministry",
+  youtube: "https://www.youtube.com/@prophetessdee.ministry",
 };
 
 export const pastor = {
-  name: "",
+  name: "Daisy Howard",
   title: "Pastor",
-  /** Honorific the church itself uses (Rev., Bishop, Apostle, Elder, Dr.). */
-  styled: "",
+  styled: "Pastor Daisy Howard",
+  /** What everyone actually calls her. */
+  called: "Pastor Dee",
 };
 
 /**
  * The regular week. `nth` limits a service to certain weeks of the month
  * (e.g. worship on the first and third Sundays only).
+ *
+ * TIMES ARE A PLACEHOLDER. Nothing about their schedule is published online.
+ * `scheduleConfirmed` keeps the site honest until Pastor Dee sends the real
+ * ones: while it is false, every time on the site is labelled as unconfirmed
+ * and the home page asks people to call ahead rather than stating a time.
  */
+export const scheduleConfirmed = false;
+
 export type Service = {
   id: string;
   name: string;
@@ -62,7 +80,24 @@ export type Service = {
   note: string;
 };
 
-export const services: Service[] = [];
+export const services: Service[] = [
+  {
+    id: "worship",
+    name: "Sunday Worship",
+    dow: 0,
+    time24: "11:00",
+    rule: "Every Sunday",
+    note: "Praise, the Word, and prayer. Come as you are.",
+  },
+  {
+    id: "bible-study",
+    name: "Bible Study",
+    dow: 3,
+    time24: "19:00",
+    rule: "Every Wednesday",
+    note: "Open study around the table.",
+  },
+];
 
 /**
  * Special events. Give each one a start date and an `endsOn` date; it drops
@@ -81,12 +116,28 @@ export type SpecialEvent = {
   href?: string;
 };
 
-export const events: SpecialEvent[] = [];
+export const events: SpecialEvent[] = [
+  {
+    id: "end-of-year-revival",
+    title: "End of Year Revival",
+    // The form said "first friday in December twenty twenty six" — that is
+    // Friday 4 December 2026. How many nights it runs is not confirmed; this
+    // assumes the one night and expires the next morning.
+    start: "2026-12-04",
+    endsOn: "2026-12-04",
+    time24: "19:00",
+    summary: "Closing out the year the way this church began it — in revival.",
+    href: "/revival",
+  },
+];
 
 /**
  * Online giving. Put their real Cash App / Givelify / Tithe.ly / PayPal link
  * in `url` and the Give page shows a button. Leave `url` empty and the page
  * says how to give in person and offers to help set one up.
+ *
+ * They told the grant form: "Nothing online yet." Nothing was found online
+ * either, so this stays empty on purpose.
  */
 export const giving = {
   provider: "",
@@ -94,5 +145,53 @@ export const giving = {
   label: "Give online",
 };
 
+/**
+ * Sermons, straight off their YouTube channel. Titles are Pastor Dee's own —
+ * do not reword them, they are the best writing on the site.
+ * `here` marks the ones preached at Christ Over Everything; the others were
+ * preached as a guest at other churches.
+ */
+export type Sermon = {
+  id: string;
+  title: string;
+  note: string;
+  here?: boolean;
+};
+
+export const sermons: Sermon[] = [
+  { id: "cZKeG1vMnT0", title: "Get the Dirt out of your Well", note: "Revival sermon" },
+  { id: "iTYZgzjDUCI", title: "Don’t Let Them Find You Where They Left You", note: "" },
+  { id: "ZQc1IB-fdbk", title: "God Blocked It for your Good", note: "Why a thing didn’t work out" },
+  { id: "56iY_orhQYU", title: "Get Up, It’s Time to Leave Midian", note: "At St. Matthew Baptist Church" },
+  { id: "kuJMwlXFRgI", title: "You Have to Go Through With It", note: "At Saint Luke Baptist Church" },
+  { id: "WE3OAv-u8Ww", title: "Deliverance is your portion in this season", note: "" },
+  { id: "NqR7gI4Vnmw", title: "Through It All, You Will Survive", note: "" },
+  { id: "du_hABmibmU", title: "Learning to be Thankful", note: "At Shiloh Baptist Church" },
+  { id: "Xnx6q4XxiKE", title: "Mother’s Day at New Pleasant Grove", note: "May 2026" },
+  { id: "Nt8HH0wkjuk", title: "Pastor Dee singing before the sermon", note: "At Christ Over Everything", here: true },
+  { id: "uU2uDsg27PE", title: "Pastor Paul Kelley in Revival", note: "At Christ Over Everything", here: true },
+  { id: "krK5lEdLMo0", title: "Pastor Barry Mitchell in Revival", note: "At Christ Over Everything", here: true },
+];
+
+/**
+ * Their statement of faith, word for word from their old site. Six points.
+ * Shown on /about.
+ */
+export const statementOfFaith = [
+  "We believe the Holy Bible to be the authoritative, infallible and irrefutable spoken Word of God written by Holy men inspired by God.",
+  "We believe the Holy Bible to be the roadmap of life which will guide us and direct us through life.",
+  "We believe that all born again Believers should seek to be filled inwardly with power from on high thereby being equipped to fight the good fight of faith.",
+  "We believe in confession and repentance of one’s sins to the Heavenly Father.",
+  "We believe that water baptism is necessary and that the mindset afterwards to walk in the newness of life is attainable.",
+  "We believe Jesus Christ was born a natural life, lived and then died by crucifixion, arose again the 3rd day with all power in His hands and is alive for evermore.",
+];
+
 /** Keep labels short: long uppercase labels wrap and break the header on phones. */
-export const nav: { href: string; label: string; short: string }[] = [];
+export const nav: { href: string; label: string; short: string }[] = [
+  { href: "/revival", label: "Revival", short: "Revival" },
+  { href: "/sermons", label: "Sermons", short: "Sermons" },
+  { href: "/visit", label: "Visit", short: "Visit" },
+  { href: "/give", label: "Giving", short: "Give" },
+  { href: "/about", label: "About", short: "About" },
+  { href: "/contact", label: "Contact", short: "Contact" },
+];
