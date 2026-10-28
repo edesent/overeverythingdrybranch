@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import Banner from "./Banner";
 import { nav } from "@/lib/site";
@@ -17,7 +18,19 @@ export default function Header() {
     <>
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/" onClick={() => setOpen(false)} aria-label="Christ Over Everything Ministry, home">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            aria-label="Christ Over Everything Ministry, home"
+            className="flex items-center gap-3"
+          >
+            <Image
+              src="/photos/christ-over-everything-logo.webp"
+              alt=""
+              width={52}
+              height={52}
+              className="h-10 w-10 rounded-full object-cover shadow-sm sm:h-11 sm:w-11"
+            />
             <Banner size="mark" />
           </Link>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Banner from "@/components/Banner";
 import Phone from "@/components/Phone";
 import { church, events, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
@@ -24,7 +25,16 @@ export default function Home() {
       <section className="wall px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
         <Banner />
 
-        <div className="mx-auto mt-12 max-w-2xl text-center">
+        <Image
+          src="/photos/christ-over-everything-logo.webp"
+          alt="Christ Over Everything Ministry logo with a cross, flames, an eagle and an open Bible"
+          width={896}
+          height={900}
+          priority
+          className="mx-auto mt-10 h-36 w-36 rounded-full object-cover shadow-[0_12px_32px_rgba(46,30,35,0.16)] sm:h-44 sm:w-44"
+        />
+
+        <div className="mx-auto mt-9 max-w-2xl text-center">
           <p className="text-[clamp(1.05rem,2.6vw,1.3rem)] leading-relaxed text-ink/85">
             A small church in {church.city}, Georgia. {pastor.styled} — everyone calls her {pastor.called} — started
             it in {church.founded}, and built it, in her words, on the concept of service.
