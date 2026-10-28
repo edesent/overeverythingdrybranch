@@ -34,6 +34,7 @@ export default function RevivalPage() {
                 {fmtDay(revival.start)}
                 {revival.time24 ? ` · ${fmtTime(revival.time24)}` : ""}
               </p>
+              {revival.when && <p className="mt-2 text-[1.05rem] text-cream/75">{revival.when}</p>}
               <p className="mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-cream/85">{revival.summary}</p>
             </>
           ) : (

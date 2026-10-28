@@ -125,7 +125,8 @@ export const events: SpecialEvent[] = [
     // assumes the one night and expires the next morning.
     start: "2026-12-04",
     endsOn: "2026-12-04",
-    time24: "19:00",
+    // No start time: nobody told us one, so the page asks rather than guesses.
+    when: "Evening — call the church for the start time",
     summary: "Closing out the year the way this church began it — in revival.",
     href: "/revival",
   },

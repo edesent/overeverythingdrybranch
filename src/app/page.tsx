@@ -57,6 +57,7 @@ export default function Home() {
               {fmtDay(revival.start)}
               {revival.time24 ? ` · ${fmtTime(revival.time24)}` : ""}
             </p>
+            {revival.when && <p className="mt-1 text-cream/70">{revival.when}</p>}
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-cream/85">{revival.summary}</p>
             <Link
               href="/revival"

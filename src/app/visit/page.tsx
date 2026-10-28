@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Phone from "@/components/Phone";
-import { church, pastor, scheduleConfirmed, services } from "@/lib/site";
-import { fmtDay, fmtTime, upcoming } from "@/lib/schedule";
+import { church, events, pastor, scheduleConfirmed, services } from "@/lib/site";
+import { fmtDay, fmtTime, nowInChurch, upcoming } from "@/lib/schedule";
 
 export const metadata: Metadata = {
   title: "Visit",
@@ -10,7 +10,16 @@ export const metadata: Metadata = {
 };
 
 export default function VisitPage() {
-  const soon = upcoming(6);
+  // Dated events lead, however far off they are — a list that is only
+  // "Bible Study, Sunday Worship, Bible Study" tells a visitor nothing.
+  // Then the next few regular gatherings.
+  const today = nowInChurch().date;
+  const dated = events
+    .filter((e) => e.endsOn >= today)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .map((e) => ({ date: e.start, time24: e.time24 ?? "00:00", title: e.title, when: e.when }));
+  const soon = [...dated, ...upcoming(5).filter((x) => x.kind !== "event")];
+
   const hasStreet = Boolean(church.street);
   const mapQuery = hasStreet
     ? `${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`
@@ -68,6 +77,7 @@ export default function VisitPage() {
                     {e.time24 && e.time24 !== "00:00" ? ` · ${fmtTime(e.time24)}` : ""}
                   </span>
                   <span className="display text-[clamp(1.2rem,3.4vw,1.6rem)] text-ink">{e.title}</span>
+                  {"when" in e && e.when && <span className="w-full text-sm text-ink/60 sm:pl-56">{e.when}</span>}
                 </li>
               ))}
             </ul>
@@ -98,7 +108,6 @@ export default function VisitPage() {
             title={`Map of ${church.city}, Georgia`}
             src={`https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
             className="h-[320px] w-full sm:h-[420px]"
-            loading="lazy"
           />
         </div>
 

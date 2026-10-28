@@ -49,7 +49,7 @@ export default function Banner({ size = "hero" }: { size?: "hero" | "mark" }) {
   return (
     <div className="banner relative mx-auto w-full max-w-[56rem] rounded-[4px] px-5 py-7 sm:px-10 sm:py-10">
       <div className="flex items-center justify-between gap-3 sm:gap-6">
-        <Stars className="text-[9px] sm:text-[13px] shrink-0" />
+        <Stars className="text-[14px] sm:text-[22px] shrink-0" />
 
         <p className="display text-center text-rose-deep/95 text-[clamp(1.9rem,8.2vw,5.1rem)] drop-shadow-[0_1px_0_rgba(255,250,241,0.25)]">
           We Have Come
@@ -57,7 +57,7 @@ export default function Banner({ size = "hero" }: { size?: "hero" | "mark" }) {
           This Far By Faith
         </p>
 
-        <Stars className="text-[9px] sm:text-[13px] shrink-0" />
+        <Stars className="text-[14px] sm:text-[22px] shrink-0" />
       </div>
 
       {/* The white strip stitched along the bottom of the real banner. */}
