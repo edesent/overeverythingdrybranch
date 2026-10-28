@@ -119,8 +119,8 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-ink">Giving</h2>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-              Offerings are received in the service, and you can mail a gift to {church.poBox}, {church.city},{" "}
-              {church.stateCode} <span className="time">{church.zip}</span>.
+              Offerings are received in the service, and you can mail a gift to {church.streetNumber} {church.street},{" "}
+              {church.city}, {church.stateCode} <span className="time">{church.zip}</span>.
             </p>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
               There is no online giving account yet. When the church is ready to set one up, this page is where it

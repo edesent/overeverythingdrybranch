@@ -45,7 +45,7 @@ export default function ContactPage() {
           <p className="time mt-4 text-[1.1rem] leading-relaxed text-ink/85">
             {church.name}
             <br />
-            {church.poBox}
+            {church.streetNumber} {church.street}
             <br />
             {church.city}, {church.stateCode} {church.zip}
           </p>

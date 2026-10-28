@@ -40,7 +40,7 @@ export default function GivePage() {
             <p className="time mt-4 text-[1.15rem] leading-relaxed text-ink/85">
               Christ Over Everything Ministry
               <br />
-              {church.poBox}
+              {church.streetNumber} {church.street}
               <br />
               {church.city}, {church.stateCode} {church.zip}
             </p>

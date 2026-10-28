@@ -15,10 +15,9 @@ export default function Footer() {
           <div>
             <h2 className="display text-[19px] text-rose">Find us</h2>
             <p className="mt-2 text-cream/80">
-              {church.city}, {church.stateCode}
+              <span className="time">{church.streetNumber}</span> {church.street}
               <br />
-              <span className="time">{church.poBox}</span>, {church.city}, {church.stateCode}{" "}
-              <span className="time">{church.zip}</span>
+              {church.city}, {church.stateCode} <span className="time">{church.zip}</span>
             </p>
             <p className="mt-2 text-cream/80">
               <Phone className="underline decoration-rose underline-offset-4" fallback="Call the church" />

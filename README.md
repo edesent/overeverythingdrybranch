@@ -80,11 +80,9 @@ started in September 2019 it is also a plain statement of fact.
 Most of this site was rebuilt from sources the church no longer controls. These
 are the things to check before it goes live.
 
-1. **The street address.** *Nothing* on the site has it, because nothing online
-   does — Yelp, MapQuest and Yahoo Local all list only "Dry Branch, GA 31020",
-   and the grant form gave only PO Box 153. `/visit` currently says so plainly
-   and the map points at the town. Fill `church.street`, `church.streetNumber`
-   and the map snaps to the door.
+1. **The street address and phone were corrected by the church on 28 October
+   2026.** The site now uses 5600 Bullard Road, Dry Branch, GA 31020 and the
+   church line ending in 7656. The old P.O. box and phone must not be restored.
 2. **Service times are a placeholder and are labelled as such.** Sunday worship
    11:00 and Wednesday Bible study 7:00pm are *assumptions* — no schedule is
    published anywhere. `scheduleConfirmed` is `false`, so `/visit` and the home

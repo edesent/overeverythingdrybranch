@@ -13,7 +13,7 @@
  *    every sermon title and video id below, and both photos.
  *
  * NOT confirmed yet — see "Confirm with the church" in README.md:
- * the street address, the service times, and the revival dates.
+ * the service times and the revival dates.
  */
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://overeverythingdrybranch.elijahdesent.com";
@@ -30,22 +30,19 @@ export const TZ = "America/New_York";
 export const church = {
   name: "Christ Over Everything Ministry",
   short: "Christ Over Everything",
-  /** No street address is public anywhere — only the PO Box. Ask Pastor Dee. */
-  street: "",
-  streetNumber: "",
+  street: "Bullard Road",
+  streetNumber: "5600",
   city: "Dry Branch",
   stateCode: "GA",
   state: "Georgia",
   zip: "31020",
-  poBox: "PO Box 153",
   /** Their own banner, hand-lettered, hanging behind the pulpit. */
   welcome: "We have come this far by faith",
   /** Their old site's own line for what the ministry is for. */
   tagline: "Encouragement, Inspiration, and Motivation",
   founded: "September 2019",
-  phoneB64: "NzA2ODcyNTU3OQ==",
-  /** Blank until we have the street address — /visit falls back to the town. */
-  mapsUrl: "",
+  phoneB64: "NDc4MjA3NzY1Ng==",
+  mapsUrl: "https://www.google.com/maps?q=5600+Bullard+Road,+Dry+Branch,+GA+31020",
   facebook: "https://www.facebook.com/prophetessdee.ministry",
   youtube: "https://www.youtube.com/@prophetessdee.ministry",
 };

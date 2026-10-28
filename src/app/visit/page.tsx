@@ -20,10 +20,7 @@ export default function VisitPage() {
     .map((e) => ({ date: e.start, time24: e.time24 ?? "00:00", title: e.title, when: e.when }));
   const soon = [...dated, ...upcoming(5).filter((x) => x.kind !== "event")];
 
-  const hasStreet = Boolean(church.street);
-  const mapQuery = hasStreet
-    ? `${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`
-    : `${church.city}, ${church.stateCode} ${church.zip}`;
+  const mapQuery = `${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`;
 
   return (
     <>
@@ -88,20 +85,9 @@ export default function VisitPage() {
       <section className="mx-auto max-w-5xl px-4 py-14 sm:px-6" data-reveal>
         <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">Where we are</h2>
 
-        {hasStreet ? (
-          <p className="time mt-4 text-[1.15rem] text-ink/85">
-            {church.streetNumber} {church.street}, {church.city}, {church.stateCode} {church.zip}
-          </p>
-        ) : (
-          <p className="mt-4 max-w-2xl border-l-4 border-rose pl-4 text-[1.05rem] leading-relaxed text-ink/80">
-            The church’s street address is not on this page yet — the only address we had was the mailing one. Send it
-            over and the map below will point at the door. Mail goes to{" "}
-            <span className="time">
-              {church.poBox}, {church.city}, {church.stateCode} {church.zip}
-            </span>
-            .
-          </p>
-        )}
+        <p className="time mt-4 text-[1.15rem] text-ink/85">
+          {church.streetNumber} {church.street}, {church.city}, {church.stateCode} {church.zip}
+        </p>
 
         <div className="mt-8 overflow-hidden rounded-sm border-2 border-ink/15">
           <iframe
