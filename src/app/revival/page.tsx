@@ -70,9 +70,9 @@ export default function RevivalPage() {
       {revivalSermons.length > 0 && (
         <section className="border-y-2 border-ink/15 bg-cream" data-reveal>
           <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-            <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">Revivals past</h2>
+            <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">What it sounds like in here</h2>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/75">
-              What it sounds like in this room, from the ministry’s own channel.
+              Revivals and services already held in this room, from the ministry’s own channel.
             </p>
             <ul className="mt-8 border-t-2 border-ink/15">
               {revivalSermons.map((s) => (
