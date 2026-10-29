@@ -49,18 +49,18 @@ export const church = {
 
 /**
  * The church building, full-bleed behind the banner and the poster at the
- * top of the home page. This is the photo off their Facebook page (560 wide,
- * so it reads soft at desktop width under the veil). An enhanced HD version
- * of the same photo is on its way: save it in public/photos/ and point `src`
- * at it, with its own width/height.
+ * top of the home page. Their own photo off Facebook, sharpened (nothing
+ * added or changed), cropped wide so the porch sits ~54% across: that is
+ * where the empty middle column of the hero grid leaves it showing between
+ * the banner and the poster. A replacement needs the porch in the same spot.
  */
 export const heroPhoto = {
-  src: "/photos/church-exterior.jpg",
+  src: "/photos/church-exterior-hd.jpg",
   alt: "Christ Over Everything Ministry from Bullard Road: a brick church with a white columned porch and red steps, set back on a lawn among tall trees.",
-  width: 560,
-  height: 420,
+  width: 845,
+  height: 528,
   /** CSS object-position: keeps the building in frame as the hero gets wider or taller. */
-  position: "62% 55%",
+  position: "54% 55%",
 };
 
 /**
