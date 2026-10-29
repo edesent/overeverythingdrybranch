@@ -6,8 +6,8 @@ import { church, events, heroPhoto, pastor, scheduleConfirmed, sermons, services
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
 /**
- * The home page opens on the church itself with their banner laid over it —
- * Pastor Dee asked for "a combination of both the banner and the church".
+ * The home page opens on the church building beside their banner — Pastor
+ * Dee asked for "a combination of both the banner and the church".
  *
  * Everything Pastor Dee asked the grant form for sits directly underneath it,
  * in the order she gave them: the revival that is coming up, her sermons,
@@ -24,23 +24,30 @@ export default function Home() {
 
   return (
     <>
-      {/* ── The church, with the banner the way it hangs on their wall ─ */}
-      <section className="relative isolate overflow-hidden bg-maroon">
-        <img
-          src={heroPhoto.src}
-          alt={heroPhoto.alt}
-          width={heroPhoto.width}
-          height={heroPhoto.height}
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-          style={{ objectPosition: heroPhoto.position }}
-        />
-        <div className="hero-shade absolute inset-0 -z-10" />
-        <div className="flex min-h-[80svh] flex-col justify-end px-4 pb-10 pt-48 sm:px-6 sm:pb-14">
-          <Banner />
-          <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
-            {church.city.toUpperCase()}, {church.state.toUpperCase()} · SINCE {church.founded.split(" ")[1]}
-          </p>
+      {/* ── The church, and the banner the way it hangs on their wall ── */}
+      <section className="hero-ground">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 xl:grid-cols-[1fr_520px] xl:gap-12 xl:py-16">
+          <figure className="mx-auto w-full max-w-md xl:order-last xl:max-w-none">
+            <img
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full rounded-sm object-cover shadow-[0_24px_50px_-18px_rgba(20,4,8,0.9)] ring-4 ring-gold"
+              style={{ objectPosition: heroPhoto.position }}
+            />
+            <figcaption className="mt-3 text-center text-sm text-cream/65 xl:text-left">
+              The church on {church.street}, {church.city}.
+            </figcaption>
+          </figure>
+
+          <div>
+            <Banner />
+            <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
+              {church.city.toUpperCase()}, {church.state.toUpperCase()} · SINCE {church.founded.split(" ")[1]}
+            </p>
+          </div>
         </div>
       </section>
 

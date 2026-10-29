@@ -48,20 +48,18 @@ export const church = {
 };
 
 /**
- * The photo the home page opens on, with their banner laid over it.
- *
- * Pastor Dee asked for the outside of the church here (there is a photo of
- * the building on the ministry's Facebook page). Save it as
- * public/photos/church-exterior.jpg, point `src` at it, rewrite `alt`, and
- * the revival-night photo moves back down the page by itself.
+ * The photo the home page opens on, framed beside their banner. Pastor Dee
+ * asked for the outside of the church here; this one is off the ministry's
+ * Facebook page, cropped in on the building (original 720×960). It is small,
+ * so it is shown framed at about its own size, never stretched full-width.
  */
 export const heroPhoto = {
-  src: "/photos/revival-sanctuary.jpg",
-  alt: "Revival night at Christ Over Everything: a guest preacher at the pulpit with members of the church standing behind him, a musician at the keyboard, and the ministry's banner on the wall.",
-  width: 1280,
-  height: 720,
-  /** CSS object-position: which part stays in frame on a narrow phone. */
-  position: "38% 30%",
+  src: "/photos/church-exterior.jpg",
+  alt: "Christ Over Everything Ministry from Bullard Road: a brick church with a white columned porch and red steps, set back on a lawn among tall trees, with the church sign by the road.",
+  width: 560,
+  height: 420,
+  /** CSS object-position: keeps the building in frame if the photo is cropped. */
+  position: "50% 50%",
 };
 
 export const pastor = {

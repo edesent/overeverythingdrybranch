@@ -34,7 +34,7 @@ Preview: https://overeverythingdrybranch.elijahdesent.com (hidden from search en
 | Address, phone, Facebook, YouTube | `church` in `src/lib/site.ts` |
 | Pastor | `pastor` in `src/lib/site.ts` |
 | Navigation | `nav` in `src/lib/site.ts` |
-| The home page photo under the banner | `heroPhoto` in `src/lib/site.ts` — Pastor Dee wants the church exterior here (it is on her Facebook page); save it as `public/photos/church-exterior.jpg` and point `src` at it |
+| The church photo beside the banner on the home page | `heroPhoto` in `src/lib/site.ts` (`public/photos/church-exterior.jpg`, off their Facebook page) |
 | Photos | `public/photos/`. Alt text sits beside each image where it is used |
 
 ## How it works
