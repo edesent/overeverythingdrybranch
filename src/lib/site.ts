@@ -48,18 +48,34 @@ export const church = {
 };
 
 /**
- * The photo the home page opens on, framed beside their banner. Pastor Dee
- * asked for the outside of the church here; this one is off the ministry's
- * Facebook page, cropped in on the building (original 720×960). It is small,
- * so it is shown framed at about its own size, never stretched full-width.
+ * The church building, full-bleed behind the banner and the poster at the
+ * top of the home page. This is the photo off their Facebook page (560 wide,
+ * so it reads soft at desktop width under the veil). An enhanced HD version
+ * of the same photo is on its way: save it in public/photos/ and point `src`
+ * at it, with its own width/height.
  */
 export const heroPhoto = {
   src: "/photos/church-exterior.jpg",
-  alt: "Christ Over Everything Ministry from Bullard Road: a brick church with a white columned porch and red steps, set back on a lawn among tall trees, with the church sign by the road.",
+  alt: "Christ Over Everything Ministry from Bullard Road: a brick church with a white columned porch and red steps, set back on a lawn among tall trees.",
   width: 560,
   height: 420,
-  /** CSS object-position: keeps the building in frame if the photo is cropped. */
-  position: "50% 50%",
+  /** CSS object-position: keeps the building in frame as the hero gets wider or taller. */
+  position: "62% 55%",
+};
+
+/**
+ * The poster beside the banner. Their own flyer for Pastor Dee's State of the
+ * Church address, "The City & the Church: A Vision for Macon". It links to
+ * the address itself on YouTube (Another Generation, posted 29 Oct 2026).
+ * Swap in the next event's flyer the same way.
+ */
+export const heroPoster = {
+  src: "/photos/city-and-church-poster.jpg",
+  alt: "Christ Over Everything Ministry presents The City & the Church: A Vision for Macon. Pastor Dee addresses the State of the Church on Wednesday, in person and on livestream, with a call to action. There is no cost to attend.",
+  width: 1024,
+  height: 1525,
+  href: "https://www.youtube.com/watch?v=uE70R76hgFs",
+  caption: "Watch the State of the Church address",
 };
 
 export const pastor = {

@@ -51,7 +51,7 @@ export default function Banner({ size = "hero" }: { size?: "hero" | "mark" }) {
       <div className="flex items-center justify-between gap-3 sm:gap-6">
         <Stars className="text-[14px] sm:text-[22px] shrink-0" />
 
-        <p className="display text-center text-maroon text-[clamp(1.9rem,8.2vw,5.1rem)] xl:text-[3.6rem] drop-shadow-[0_1px_0_rgba(255,250,241,0.25)]">
+        <p className="display text-center text-maroon text-[clamp(1.9rem,8.2vw,5.1rem)] xl:text-[3.1rem] drop-shadow-[0_1px_0_rgba(255,250,241,0.25)]">
           We Have Come
           <br />
           This Far By Faith

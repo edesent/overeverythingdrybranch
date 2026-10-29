@@ -3,7 +3,7 @@ import Image from "next/image";
 import Banner from "@/components/Banner";
 import Phone from "@/components/Phone";
 import SermonPlayer from "@/components/SermonPlayer";
-import { church, events, heroPhoto, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
+import { church, events, heroPhoto, heroPoster, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
 /**
@@ -24,29 +24,42 @@ export default function Home() {
   return (
     <>
       {/* ── The church, and the banner the way it hangs on their wall ── */}
-      <section className="hero-ground">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 xl:grid-cols-[1fr_520px] xl:gap-12 xl:py-16">
-          <figure className="mx-auto w-full max-w-md xl:order-last xl:max-w-none">
-            <img
-              src={heroPhoto.src}
-              alt={heroPhoto.alt}
-              width={heroPhoto.width}
-              height={heroPhoto.height}
-              fetchPriority="high"
-              className="aspect-[4/3] w-full rounded-sm object-cover shadow-[0_24px_50px_-18px_rgba(20,4,8,0.9)] ring-4 ring-gold"
-              style={{ objectPosition: heroPhoto.position }}
-            />
-            <figcaption className="mt-3 text-center text-sm text-cream/65 xl:text-left">
-              The church on {church.street}, {church.city}.
-            </figcaption>
-          </figure>
+      <section className="relative isolate overflow-hidden bg-maroon">
+        <img
+          src={heroPhoto.src}
+          alt={heroPhoto.alt}
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          style={{ objectPosition: heroPhoto.position }}
+        />
+        <div className="hero-veil absolute inset-0 -z-10" />
 
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 xl:grid-cols-[500px_minmax(0,1fr)_400px] xl:gap-0 xl:py-20">
+          {/* The middle column stays empty on desktop: the church porch shows through it. */}
           <div>
             <Banner />
             <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
               {church.city.toUpperCase()}, {church.state.toUpperCase()} · SINCE {church.founded.split(" ")[1]}
             </p>
           </div>
+
+          <figure className="mx-auto w-full max-w-sm xl:col-start-3 xl:max-w-none">
+            <a href={heroPoster.href} className="group block">
+              <img
+                src={heroPoster.src}
+                alt={heroPoster.alt}
+                width={heroPoster.width}
+                height={heroPoster.height}
+                fetchPriority="high"
+                className="w-full rounded-sm shadow-[0_30px_60px_-20px_rgba(10,2,4,0.95)] ring-4 ring-gold transition-transform duration-500 group-hover:-translate-y-1"
+              />
+              <figcaption className="display mt-4 text-center text-[18px] tracking-[0.04em] text-gold-soft underline decoration-gold/60 underline-offset-[6px] group-hover:text-cream">
+                {heroPoster.caption}
+              </figcaption>
+            </a>
+          </figure>
         </div>
       </section>
 

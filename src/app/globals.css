@@ -88,13 +88,17 @@ body {
     border-bottom: 6px solid var(--rose);
   }
 
-  /* Behind the church photo and the banner: maroon lit gold, like the ring on their logo. */
-  .hero-ground {
+  /*
+   * Over the church photo at the top of the home page: banner red on the left
+   * where the banner sits, nearly clear in the middle where the porch shows,
+   * plum on the right behind the poster.
+   */
+  .hero-veil {
     background:
-      radial-gradient(60% 80% at 78% 30%, rgba(211, 155, 42, 0.35) 0%, transparent 70%),
-      radial-gradient(70% 90% at 10% 100%, rgba(232, 117, 42, 0.28) 0%, transparent 65%),
-      linear-gradient(160deg, var(--rose-deep) 0%, var(--maroon) 55%, var(--plum) 100%);
+      linear-gradient(180deg, rgba(40, 8, 12, 0.35) 0%, transparent 30%, transparent 70%, rgba(40, 8, 12, 0.55) 100%),
+      linear-gradient(100deg, rgba(79, 15, 20, 0.85) 0%, rgba(79, 15, 20, 0.6) 35%, rgba(79, 15, 20, 0.15) 50%, rgba(61, 24, 56, 0.2) 60%, rgba(61, 24, 56, 0.8) 80%);
   }
+
 
   /* Revival: the fire off their logo. */
   .fire {
