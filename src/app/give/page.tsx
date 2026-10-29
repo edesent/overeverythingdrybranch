@@ -52,9 +52,7 @@ export default function GivePage() {
                 open and the money goes straight into the church’s own bank account — we can help set one up.
               </p>
               <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/80">
-                Once it exists, the link goes in <span className="time">giving.url</span> in{" "}
-                <span className="time">src/lib/site.ts</span> and a Give button appears right here, on the home page,
-                and in the menu.
+                Once it’s open, a Give button appears right here, on the home page, and in the menu.
               </p>
               <Link
                 href="/contact"

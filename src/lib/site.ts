@@ -47,6 +47,23 @@ export const church = {
   youtube: "https://www.youtube.com/@prophetessdee.ministry",
 };
 
+/**
+ * The photo the home page opens on, with their banner laid over it.
+ *
+ * Pastor Dee asked for the outside of the church here (there is a photo of
+ * the building on the ministry's Facebook page). Save it as
+ * public/photos/church-exterior.jpg, point `src` at it, rewrite `alt`, and
+ * the revival-night photo moves back down the page by itself.
+ */
+export const heroPhoto = {
+  src: "/photos/revival-sanctuary.jpg",
+  alt: "Revival night at Christ Over Everything: a guest preacher at the pulpit with members of the church standing behind him, a musician at the keyboard, and the ministry's banner on the wall.",
+  width: 1280,
+  height: 720,
+  /** CSS object-position: which part stays in frame on a narrow phone. */
+  position: "38% 30%",
+};
+
 export const pastor = {
   name: "Daisy Howard",
   title: "Pastor",

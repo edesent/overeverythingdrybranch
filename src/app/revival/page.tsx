@@ -22,7 +22,7 @@ export default function RevivalPage() {
 
   return (
     <>
-      <section className="bg-rose-deep text-cream">
+      <section className="fire text-cream">
         <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-24">
           {revival ? (
             <>
@@ -41,9 +41,8 @@ export default function RevivalPage() {
             <>
               <h1 className="display text-[clamp(2.4rem,8vw,5rem)] text-cream">Revival</h1>
               <p className="mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-cream/85">
-                The next revival is not on the calendar yet. Put the dates in{" "}
-                <span className="time">events</span> in <span className="time">src/lib/site.ts</span> and this page
-                announces it again.
+                The next revival isn’t on the calendar yet. Call the church, or check back here — the dates go up
+                as soon as they’re set.
               </p>
             </>
           )}

@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Colours are taken off the one thing hanging in their sanctuary: the
- * hand-lettered banner behind the pulpit. Dusty rose cloth, dark maroon
- * lettering, cream stars — against cream plaster walls and warm oak trim.
+ * Colours come off their banner and their logo. The banner: red-rose cloth,
+ * dark maroon lettering, cream stars. The logo: a gold ring, orange flames,
+ * and a purple Holy Bible at the bottom. Cream plaster walls and oak trim
+ * from the sanctuary hold it together.
  */
 :root {
-  --paper: #f8f2e7; /* the plaster walls */
+  --paper: #fbf4e8; /* the plaster walls */
   --ink: #3b1f1a; /* the banner lettering */
-  --rose: #c9736c; /* the banner cloth */
-  --rose-deep: #8e2b26; /* the banner lettering where it is thickest */
+  --maroon: #4f0f14; /* the banner lettering, up close */
+  --rose: #d65a5f; /* the banner cloth */
+  --rose-deep: #9b1d24; /* crimson */
+  --rose-soft: #f8dcd5;
+  --gold: #d39b2a; /* the ring around the logo */
+  --gold-soft: #f7e4b3;
+  --flame: #e8752a; /* the fire behind the cross */
+  --plum: #3d1838; /* the Holy Bible on the logo */
   --oak: #a8642f; /* the riser and the communion table */
   --cream: #fffaf1; /* the stars */
   --accent: var(--rose-deep);
@@ -20,6 +27,12 @@
   --color-ink: var(--ink);
   --color-rose: var(--rose);
   --color-rose-deep: var(--rose-deep);
+  --color-rose-soft: var(--rose-soft);
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-flame: var(--flame);
+  --color-plum: var(--plum);
   --color-oak: var(--oak);
   --color-cream: var(--cream);
   --color-accent: var(--accent);
@@ -62,14 +75,28 @@ body {
    * on the wall behind Pastor Dee in every video they have posted.
    */
   .banner {
-    background: linear-gradient(177deg, #d08880 0%, var(--rose) 45%, #bd655e 100%);
-    box-shadow: 0 18px 40px -22px rgba(59, 31, 26, 0.75), inset 0 1px 0 rgba(255, 250, 241, 0.3);
+    background: linear-gradient(177deg, #e57d7f 0%, var(--rose) 45%, #c4474d 100%);
+    box-shadow: 0 24px 50px -20px rgba(40, 8, 12, 0.85), inset 0 1px 0 rgba(255, 250, 241, 0.35);
   }
 
-  /* The plaster wall the banner hangs on. */
+  /* Top of every inner page: warm plaster lit gold, with a strip of banner red under it. */
   .wall {
     background:
-      radial-gradient(120% 90% at 50% 0%, #fffdf8 0%, var(--paper) 55%, #efe5d4 100%);
+      radial-gradient(70% 120% at 100% 0%, rgba(232, 117, 42, 0.22) 0%, transparent 60%),
+      radial-gradient(90% 120% at 0% 100%, rgba(214, 90, 95, 0.18) 0%, transparent 60%),
+      linear-gradient(180deg, #fdf0d4 0%, var(--gold-soft) 100%);
+    border-bottom: 6px solid var(--rose);
+  }
+
+  /* The home page photo darkens toward the banner so the banner reads. */
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(40, 8, 12, 0.1) 0%, rgba(40, 8, 12, 0.05) 35%, rgba(79, 15, 20, 0.88) 100%);
+  }
+
+  /* Revival: the fire off their logo. */
+  .fire {
+    background:
+      radial-gradient(90% 130% at 88% 115%, #f39a3a 0%, var(--flame) 18%, #c8382a 42%, var(--rose-deep) 65%, #5c0f17 100%);
   }
 
   /* A sermon title set like a line on a revival bill. */
