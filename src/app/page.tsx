@@ -255,33 +255,49 @@ export default function Home() {
 
       {/* ── When we gather ───────────────────────────────────────────── */}
       <section className="-mb-24 bg-plum text-cream">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6" data-reveal>
-          <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-cream">When we gather</h2>
-          <ul className="mt-8 space-y-5">
-            {services.map((s) => (
-              <li key={s.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="display text-[clamp(1.3rem,3.6vw,1.9rem)] text-cream">{s.name}</span>
-                <span className="time text-[clamp(1.05rem,3vw,1.4rem)] text-gold">
-                  {s.rule} · {fmtTime(s.time24)}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:gap-14" data-reveal>
+          <div>
+            <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-cream">When we gather</h2>
+            <ul className="mt-8 space-y-5">
+              {services.map((s) => (
+                <li key={s.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="display text-[clamp(1.3rem,3.6vw,1.9rem)] text-cream">{s.name}</span>
+                  <span className="time text-[clamp(1.05rem,3vw,1.4rem)] text-gold">
+                    {s.rule} · {fmtTime(s.time24)}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-          {!scheduleConfirmed && (
-            <p className="mt-8 max-w-xl border-l-4 border-gold pl-4 text-[1.02rem] leading-relaxed text-cream/80">
-              These times still need confirming — please{" "}
-              <Phone className="underline decoration-gold underline-offset-4" fallback="call the church" /> before you
-              come, and we will set them right here.
-            </p>
-          )}
+            {!scheduleConfirmed && (
+              <p className="mt-8 max-w-xl border-l-4 border-gold pl-4 text-[1.02rem] leading-relaxed text-cream/80">
+                These times still need confirming — please{" "}
+                <Phone className="underline decoration-gold underline-offset-4" fallback="call the church" /> before you
+                come, and we will set them right here.
+              </p>
+            )}
 
-          <Link
-            href="/visit"
-            className="display mt-8 inline-block text-[20px] text-gold underline underline-offset-[6px]"
-          >
-            Plan a visit
-          </Link>
+            <Link
+              href="/visit"
+              className="display mt-8 inline-block text-[20px] text-gold underline underline-offset-[6px]"
+            >
+              Plan a visit
+            </Link>
+          </div>
+
+          <figure>
+            <div className="overflow-hidden rounded-sm border-2 border-gold/60">
+              <iframe
+                title={`Map of ${church.city}, Georgia`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(`${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`)}&output=embed`}
+                loading="lazy"
+                className="block h-[300px] w-full sm:h-[380px]"
+              />
+            </div>
+            <figcaption className="time mt-3 text-[1.02rem] text-cream/85">
+              {church.streetNumber} {church.street}, {church.city}, {church.stateCode} {church.zip}
+            </figcaption>
+          </figure>
         </div>
       </section>
     </>
