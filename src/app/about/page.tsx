@@ -13,20 +13,18 @@ export default function AboutPage() {
       <section className="wall px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <h1 className="display text-[clamp(2.6rem,9vw,5.5rem)] text-ink">We have come this far</h1>
-          <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-ink/80">
-            {church.tagline}.
-          </p>
+          <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-ink/80">{church.tagline}.</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" data-reveal>
         <div className="grid gap-12 md:grid-cols-[1fr_1.1fr] md:items-start">
           <img
-            src="/photos/pastor-dee-pulpit.jpg"
-            alt="Pastor Daisy Howard at the pulpit of Christ Over Everything Ministry, singing into a microphone in a white jacket, beneath the church's rose banner reading We Have Come This Far By Faith."
-            className="unbox w-full rounded-sm"
-            width={1280}
-            height={720}
+            src={pastor.photo}
+            alt={`${pastor.styled}, smiling, in a navy dress with a gold zipper and gold pendant necklace.`}
+            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-sm object-cover object-top ring-4 ring-gold md:max-w-none"
+            width={780}
+            height={974}
           />
           <div>
             <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">{pastor.styled}</h2>
@@ -35,9 +33,9 @@ export default function AboutPage() {
               Ministry in {church.founded}.
             </p>
             <blockquote className="mt-6 border-l-4 border-rose pl-5 text-[1.1rem] leading-relaxed text-ink/85">
-              “She is a great person of faith and dedication. She built the Ministry on the concept of service. She
-              and all those who are a part of Christ over Everything Ministry, are always looking for ways to better
-              reach those in the community.”
+              “She is a great person of faith and dedication. She built the Ministry on the concept of service. She and
+              all those who are a part of Christ over Everything Ministry, are always looking for ways to better reach
+              those in the community.”
             </blockquote>
             <p className="mt-6 text-[1.05rem] leading-relaxed text-ink/80">
               She preaches and teaches from both subjective and objective points of view, and ignites the listeners’
@@ -46,7 +44,10 @@ export default function AboutPage() {
             <p className="mt-4 text-sm text-ink/55">
               The two paragraphs above are the ministry’s own words, kept from their earlier website.
             </p>
-            <Link href="/sermons" className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]">
+            <Link
+              href="/sermons"
+              className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
+            >
               Hear her preach
             </Link>
           </div>
@@ -75,9 +76,8 @@ export default function AboutPage() {
         <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">The banner</h2>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
           There is one thing on the wall behind the pulpit, and it has been there through all of it:{" "}
-          <em>We have come this far by faith</em>. It is the old hymn, and for a church that started in{" "}
-          {church.founded} it is also a plain statement of fact. That is why it is the first thing on this website
-          too.
+          <em>We have come this far by faith</em>. It is the old hymn, and for a church that started in {church.founded}{" "}
+          it is also a plain statement of fact. That is why it hangs at the top of this website too.
         </p>
       </section>
     </>

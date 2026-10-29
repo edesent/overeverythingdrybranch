@@ -50,34 +50,58 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[linear-gradient(180deg,var(--gold-soft)_0%,var(--paper)_100%)] px-4 pb-16 pt-12 sm:px-6">
-        <Image
-          src="/photos/christ-over-everything-logo.webp"
-          alt="Christ Over Everything Ministry logo with a cross, flames, an eagle and an open Bible"
-          width={896}
-          height={900}
-          className="mx-auto h-36 w-36 rounded-full object-cover shadow-[0_14px_36px_rgba(155,29,36,0.28)] sm:h-44 sm:w-44"
-        />
+      {/* ── A word from Pastor Dee ───────────────────────────────────── */}
+      <section className="bg-[linear-gradient(180deg,var(--gold-soft)_0%,var(--paper)_100%)] px-4 py-16 sm:px-6 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+          <figure className="relative mx-auto w-full max-w-sm md:max-w-none" data-reveal>
+            <img
+              src={pastor.photo}
+              alt={`${pastor.styled}, smiling, in a navy dress with a gold zipper and gold pendant necklace.`}
+              width={780}
+              height={974}
+              className="aspect-[4/5] w-full rounded-sm object-cover object-top shadow-[0_24px_50px_-20px_rgba(61,24,56,0.7)] ring-4 ring-gold"
+            />
+            <Image
+              src="/photos/christ-over-everything-logo.webp"
+              alt=""
+              width={896}
+              height={900}
+              className="absolute -bottom-7 right-2 h-24 w-24 rounded-full object-cover shadow-[0_12px_28px_rgba(155,29,36,0.35)] sm:h-28 sm:w-28 md:-right-7"
+            />
+          </figure>
 
-        <div className="mx-auto mt-9 max-w-2xl text-center">
-          <p className="text-[clamp(1.05rem,2.6vw,1.3rem)] leading-relaxed text-ink/85">
-            A small church in {church.city}, Georgia. {pastor.styled} — everyone calls her {pastor.called} — started it
-            in {church.founded}, and built it, in her words, on the concept of service.
-          </p>
+          <div data-reveal>
+            <p className="display text-[15px] tracking-[0.22em] text-rose-deep sm:text-[17px]">
+              A word from {pastor.called}
+            </p>
+            <h2 className="display mt-3 text-[clamp(2.3rem,6.4vw,4rem)] text-ink">Come worship with us</h2>
+            <div className="mt-6 space-y-4 text-[clamp(1.05rem,2.4vw,1.2rem)] leading-relaxed text-ink/85">
+              {pastor.invitation.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <p className="display mt-7 text-[clamp(1.8rem,4.4vw,2.4rem)] text-rose-deep">{pastor.called}</p>
+            <p className="text-sm text-ink/60">
+              {pastor.styled}, founder and pastor of {church.name}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/visit"
-              className="display rounded-sm bg-rose-deep px-7 py-3 text-[20px] text-cream shadow-[0_8px_20px_-10px_rgba(155,29,36,0.8)] transition-colors hover:bg-maroon"
-            >
-              Come and worship
-            </Link>
-            <Link
-              href="/sermons"
-              className="display rounded-sm bg-gold px-7 py-3 text-[20px] text-maroon shadow-[0_8px_20px_-10px_rgba(160,110,20,0.8)] transition-colors hover:bg-flame hover:text-cream"
-            >
-              Hear a sermon
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/visit"
+                className="display rounded-sm bg-rose-deep px-7 py-3 text-[20px] text-cream shadow-[0_8px_20px_-10px_rgba(155,29,36,0.8)] transition-colors hover:bg-maroon"
+              >
+                Plan your visit
+              </Link>
+              <a
+                href={church.youtube}
+                className="display inline-flex items-center gap-2 rounded-sm bg-gold px-7 py-3 text-[20px] text-maroon shadow-[0_8px_20px_-10px_rgba(160,110,20,0.8)] transition-colors hover:bg-flame hover:text-cream"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z" />
+                </svg>
+                Watch on YouTube
+              </a>
+            </div>
           </div>
         </div>
       </section>

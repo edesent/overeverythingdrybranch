@@ -68,6 +68,18 @@ export const pastor = {
   styled: "Pastor Daisy Howard",
   /** What everyone actually calls her. */
   called: "Pastor Dee",
+  /** Her studio portrait, off the ministry's Facebook page (cropped from the full-length original). */
+  photo: "/photos/pastor-dee.jpg",
+  /**
+   * "A word from Pastor Dee" on the home page. DRAFT, written for the demo
+   * from what the ministry has said about itself — Pastor Dee should approve
+   * it or put it in her own words.
+   */
+  invitation: [
+    "I started Christ Over Everything in September 2019 on one idea: a church is built on service — to God, and to the people right around us in Dry Branch and Macon.",
+    "We are a small church, and that is a gift. When you walk in on Bullard Road you will be noticed, you will be prayed for, and you won’t be a stranger for long.",
+    "If you can’t be with us in person, my sermons are on our YouTube channel. But I would love to see you in the room. Come as you are.",
+  ],
 };
 
 /**
