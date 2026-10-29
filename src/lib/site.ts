@@ -65,8 +65,8 @@ export const heroPhoto = {
 
 /**
  * The poster beside the banner. Their own flyer for Pastor Dee's State of the
- * Church address, "The City & the Church: A Vision for Macon". It links to
- * the address itself on YouTube (Another Generation, posted 29 Oct 2026).
+ * Church address, "The City & the Church: A Vision for Macon". Clicking it
+ * plays the address itself from YouTube (Another Generation, posted 29 Oct 2026).
  * Swap in the next event's flyer the same way.
  */
 export const heroPoster = {
@@ -74,7 +74,8 @@ export const heroPoster = {
   alt: "Christ Over Everything Ministry presents The City & the Church: A Vision for Macon. Pastor Dee addresses the State of the Church on Wednesday, in person and on livestream, with a call to action. There is no cost to attend.",
   width: 1024,
   height: 1525,
-  href: "https://www.youtube.com/watch?v=uE70R76hgFs",
+  /** Clicking the poster plays this video in the lightbox. */
+  videoId: "uE70R76hgFs",
   caption: "Watch the State of the Church address",
 };
 

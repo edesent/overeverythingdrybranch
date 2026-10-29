@@ -1,48 +1,17 @@
-"use client";
-
-import { useState } from "react";
+import { VideoButton } from "./VideoLightbox";
 
 /**
- * A sermon that plays right on the page.
+ * A sermon thumbnail. Tapping it plays the video in the lightbox, over the
+ * page, so nobody leaves the site to watch.
  *
- * Until someone taps play it is only the video's thumbnail, so the page does
- * not load YouTube's player for every sermon on the list. The thumbnail is
- * hqdefault (always exists, 4:3 with letterbox bars); cropping it to 16:9
- * drops the bars.
+ * The thumbnail is hqdefault (always exists, 4:3 with letterbox bars);
+ * cropping it to 16:9 drops the bars.
  */
-export default function YouTube({
-  id,
-  title,
-  priority = false,
-  autoplay = false,
-}: {
-  id: string;
-  title: string;
-  priority?: boolean;
-  /** Start in the playing state (when someone picked it from a list). */
-  autoplay?: boolean;
-}) {
-  const [playing, setPlaying] = useState(autoplay);
-
-  if (playing) {
-    return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-ink">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full"
-        />
-      </div>
-    );
-  }
-
+export default function YouTube({ id, title, priority = false }: { id: string; title: string; priority?: boolean }) {
   return (
-    <button
-      type="button"
-      onClick={() => setPlaying(true)}
-      aria-label={`Play: ${title}`}
+    <VideoButton
+      id={id}
+      title={title}
       className="group relative block aspect-video w-full overflow-hidden rounded-sm bg-ink"
     >
       <img
@@ -59,6 +28,6 @@ export default function YouTube({
           <path d="M7 4.5v15l12.5-7.5z" />
         </svg>
       </span>
-    </button>
+    </VideoButton>
   );
 }

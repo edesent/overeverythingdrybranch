@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+
+/**
+ * A YouTube video playing over the page. Closes on the ✕, a click outside the
+ * video, or Escape.
+ *
+ * Rendered into <body> through a portal: the scroll-reveal sections use
+ * transforms, and a transformed ancestor would trap a position:fixed overlay
+ * inside the section.
+ */
+export default function VideoLightbox({ id, title, onClose }: { id: string; title: string; onClose: () => void }) {
+  const close = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    close.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(30,6,10,0.88)] p-4 backdrop-blur-sm sm:p-8"
+    >
+      <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <p className="display min-w-0 truncate text-[clamp(1.1rem,3vw,1.6rem)] text-cream">{title}</p>
+          <button
+            ref={close}
+            type="button"
+            onClick={onClose}
+            className="display shrink-0 rounded-sm bg-gold px-4 py-1.5 text-[17px] text-maroon transition-colors hover:bg-cream"
+          >
+            Close ✕
+          </button>
+        </div>
+        <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-4 ring-gold">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** Anything clickable (a thumbnail, a poster) that opens a video in the lightbox. */
+export function VideoButton({
+  id,
+  title,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} aria-label={`Play: ${title}`} className={className}>
+        {children}
+      </button>
+      {open && <VideoLightbox id={id} title={title} onClose={() => setOpen(false)} />}
+    </>
+  );
+}

@@ -36,9 +36,10 @@ export const metadata: Metadata = {
     siteName: church.name,
     title: church.name,
     description,
-    images: ["/photos/pastor-dee-pulpit.jpg"],
+    // The link preview when the site is texted or shared: their banner, pink-red with the ministry name.
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${church.name}, ${church.city}, ${church.state}` }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
   robots: isDemo ? { index: false, follow: false } : undefined,
 };
 

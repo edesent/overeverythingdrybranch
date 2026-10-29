@@ -3,6 +3,7 @@ import Image from "next/image";
 import Banner from "@/components/Banner";
 import Phone from "@/components/Phone";
 import SermonPlayer from "@/components/SermonPlayer";
+import { VideoButton } from "@/components/VideoLightbox";
 import { church, events, heroPhoto, heroPoster, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
@@ -46,7 +47,7 @@ export default function Home() {
           </div>
 
           <figure className="mx-auto w-full max-w-sm xl:col-start-3 xl:max-w-none">
-            <a href={heroPoster.href} className="group block">
+            <VideoButton id={heroPoster.videoId} title={heroPoster.caption} className="group block w-full">
               <img
                 src={heroPoster.src}
                 alt={heroPoster.alt}
@@ -55,10 +56,10 @@ export default function Home() {
                 fetchPriority="high"
                 className="w-full rounded-sm shadow-[0_30px_60px_-20px_rgba(10,2,4,0.95)] ring-4 ring-gold transition-transform duration-500 group-hover:-translate-y-1"
               />
-              <figcaption className="display mt-4 text-center text-[18px] tracking-[0.04em] text-gold-soft underline decoration-gold/60 underline-offset-[6px] group-hover:text-cream">
+              <span className="display block mt-4 text-center text-[18px] tracking-[0.04em] text-gold-soft underline decoration-gold/60 underline-offset-[6px] group-hover:text-cream">
                 {heroPoster.caption}
-              </figcaption>
-            </a>
+              </span>
+            </VideoButton>
           </figure>
         </div>
       </section>
@@ -255,7 +256,10 @@ export default function Home() {
 
       {/* ── When we gather ───────────────────────────────────────────── */}
       <section className="-mb-24 bg-plum text-cream">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:gap-14" data-reveal>
+        <div
+          className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:items-center md:gap-14"
+          data-reveal
+        >
           <div>
             <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-cream">When we gather</h2>
             <ul className="mt-8 space-y-5">
