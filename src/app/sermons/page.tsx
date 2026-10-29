@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { church, pastor, sermons } from "@/lib/site";
+import YouTube from "@/components/YouTube";
+import { church, pastor, sermons, type Sermon } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sermons",
@@ -16,50 +17,44 @@ export default function SermonsPage() {
         <div className="mx-auto max-w-5xl">
           <h1 className="display text-[clamp(2.6rem,9vw,5.5rem)] text-ink">Sermons</h1>
           <p className="mt-5 max-w-2xl text-[1.1rem] leading-relaxed text-ink/80">
-            {pastor.styled} — {pastor.called} — preaches at Christ Over Everything and as a guest across middle
-            Georgia. Everything here plays on the ministry’s own YouTube channel, under the titles she gave it.
+            {pastor.styled} — {pastor.called} — preaches at Christ Over Everything and as a guest across middle Georgia.
+            Every one is from the ministry’s own YouTube channel, under the titles she gave it — tap one and it plays
+            right here.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6" data-reveal>
+      <section className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6" data-reveal>
         <h2 className="display text-[clamp(1.6rem,4.4vw,2.4rem)] text-rose-deep">In this house</h2>
         <List items={here} />
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6" data-reveal>
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6" data-reveal>
         <h2 className="display mt-10 text-[clamp(1.6rem,4.4vw,2.4rem)] text-rose-deep">Preaching away</h2>
         <List items={away} />
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-6">
-        <p className="border-l-4 border-rose pl-4 text-[1.05rem] leading-relaxed text-ink/75">
+      <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+        <p className="border-l-4 border-gold pl-4 text-[1.05rem] leading-relaxed text-ink/75">
           New sermons go up on{" "}
           <a href={church.youtube} className="underline decoration-rose underline-offset-4">
             the ministry’s YouTube channel
-          </a>
-          . Add the video’s id to <span className="time">sermons</span> in <span className="time">src/lib/site.ts</span>{" "}
-          and it appears on this page and the home page.
+          </a>{" "}
+          first — subscribe there and you’ll hear about them as soon as they’re posted.
         </p>
       </section>
     </>
   );
 }
 
-function List({ items }: { items: { id: string; title: string; note: string }[] }) {
+function List({ items }: { items: Sermon[] }) {
   return (
-    <ul className="mt-6 border-t-2 border-ink/15">
+    <ul className="mt-6 grid gap-x-6 gap-y-10 border-t-4 border-gold pt-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((s) => (
-        <li key={s.id} className="border-b border-ink/15">
-          <a
-            href={`https://www.youtube.com/watch?v=${s.id}`}
-            className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 transition-colors hover:bg-ink/[0.04]"
-          >
-            <span className="bill-line text-[clamp(1.4rem,4.4vw,2.3rem)] text-ink transition-colors group-hover:text-rose-deep">
-              {s.title}
-            </span>
-            <span className="text-sm uppercase tracking-[0.14em] text-ink/50">{s.note || "Watch"}</span>
-          </a>
+        <li key={s.id}>
+          <YouTube id={s.id} title={s.title} />
+          <h3 className="bill-line mt-4 text-[clamp(1.35rem,3.6vw,1.75rem)] text-ink">{s.title}</h3>
+          {s.note && <p className="mt-1 text-xs uppercase tracking-[0.14em] text-rose-deep/80">{s.note}</p>}
         </li>
       ))}
     </ul>

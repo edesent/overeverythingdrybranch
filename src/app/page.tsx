@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Banner from "@/components/Banner";
 import Phone from "@/components/Phone";
+import SermonPlayer from "@/components/SermonPlayer";
 import { church, events, heroPhoto, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
@@ -19,8 +20,6 @@ export default function Home() {
   const revival =
     eventsOn(today)[0] ?? events.filter((e) => e.endsOn >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
   const featured = sermons.slice(0, 6);
-  // Until the exterior photo is in, the revival-night photo is the hero; don't show it twice.
-  const showRoom = heroPhoto.src !== "/photos/revival-sanctuary.jpg";
 
   return (
     <>
@@ -105,54 +104,76 @@ export default function Home() {
         </section>
       )}
 
-      {/* ── Sermons, under her own titles ────────────────────────────── */}
+      {/* ── Sermons, playing right here ─────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" data-reveal>
         <h2 className="display text-[clamp(2rem,6vw,3.4rem)] text-ink">Hear {pastor.called} preach</h2>
         <p className="mt-3 max-w-2xl text-[1.05rem] leading-relaxed text-ink/75">
-          Every sermon she has put up, under the titles she gave them. They play on the ministry’s YouTube channel.
+          Straight from the ministry’s YouTube channel, under the titles she gave them. Tap one and it plays here.
         </p>
 
-        <ul className="mt-10 border-t-4 border-gold">
-          {featured.map((s) => (
-            <li key={s.id} className="border-b border-ink/15">
-              <a
-                href={`https://www.youtube.com/watch?v=${s.id}`}
-                className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 transition-colors hover:bg-rose-soft/60"
-              >
-                <span className="bill-line text-[clamp(1.5rem,4.6vw,2.5rem)] text-ink transition-colors group-hover:text-rose-deep">
-                  {s.title}
-                </span>
-                <span className="text-sm uppercase tracking-[0.14em] text-rose-deep/70">{s.note || "Watch"}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10">
+          <SermonPlayer items={featured} />
+        </div>
 
-        <Link
-          href="/sermons"
-          className="display mt-8 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
-        >
-          All {sermons.length} sermons
-        </Link>
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+          <Link href="/sermons" className="display text-[20px] text-rose-deep underline underline-offset-[6px]">
+            All {sermons.length} sermons
+          </Link>
+          <a href={church.youtube} className="display text-[20px] text-rose-deep underline underline-offset-[6px]">
+            Subscribe on YouTube
+          </a>
+        </div>
       </section>
 
-      {/* ── Their room ───────────────────────────────────────────────── */}
-      {showRoom && (
-        <section data-reveal>
-          <figure>
-            <img
-              src="/photos/revival-sanctuary.jpg"
-              alt="Revival night at Christ Over Everything: a guest preacher at the pulpit with members of the church standing behind him, a musician at the keyboard, and the ministry's banner on the wall."
-              className="h-[42vh] min-h-[280px] w-full object-cover sm:h-[58vh]"
-              width={1280}
-              height={720}
-            />
-            <figcaption className="mx-auto max-w-6xl px-4 py-4 text-sm text-ink/60 sm:px-6">
-              Revival night at Christ Over Everything, under the banner.
-            </figcaption>
-          </figure>
-        </section>
-      )}
+      {/* ── A Sunday in the room ─────────────────────────────────────── */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6" data-reveal>
+        <h2 className="display text-[clamp(2rem,6vw,3.4rem)] text-ink">Sunday on {church.street}</h2>
+
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6">
+          <img
+            src="/photos/sunday-in-white.jpg"
+            alt="The women of the church dressed in white with red flowers pinned on, standing on the platform under the banner while a woman in white speaks at the clear pulpit."
+            width={1600}
+            height={1200}
+            loading="lazy"
+            className="col-span-2 aspect-[4/3] w-full rounded-sm object-cover ring-4 ring-gold md:col-span-4 md:row-span-2 md:aspect-auto md:h-full"
+          />
+          <img
+            src="/photos/welcome-from-the-pulpit.jpg"
+            alt="A woman in white waves and smiles from the pulpit while a man in a dark suit laughs into a microphone, the banner behind them."
+            width={1600}
+            height={1200}
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-sm object-cover md:col-span-2"
+          />
+          <img
+            src="/photos/men-leading-worship.jpg"
+            alt="Three men of the church standing in front of the communion table, singing, under the banner We Have Come This Far By Faith."
+            width={1600}
+            height={1200}
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-sm object-cover md:col-span-2"
+          />
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
+          <img
+            src="/photos/a-song-from-the-pulpit.jpg"
+            alt="A young man in a three-piece suit with a white flower on his lapel singing into a microphone beside the pulpit."
+            width={1600}
+            height={900}
+            loading="lazy"
+            className="aspect-video w-full rounded-sm object-cover"
+          />
+          <img
+            src="/photos/revival-sanctuary.jpg"
+            alt="Revival night at Christ Over Everything: a guest preacher at the pulpit with members of the church standing behind him, a musician at the keyboard, and the ministry's banner on the wall."
+            width={1280}
+            height={720}
+            loading="lazy"
+            className="aspect-video w-full rounded-sm object-cover"
+          />
+        </div>
+      </section>
 
       {/* ── Giving + the pantry ──────────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6">

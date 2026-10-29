@@ -106,11 +106,11 @@ export default function VisitPage() {
       <section className="border-t-2 border-ink/15" data-reveal>
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center">
           <img
-            src="/photos/pastor-dee-pulpit.jpg"
-            alt="Pastor Dee at the pulpit in a white jacket, singing into a microphone, with the church's rose banner reading We Have Come This Far By Faith on the wall behind her."
-            className="unbox w-full rounded-sm"
-            width={1280}
-            height={720}
+            src="/photos/welcome-from-the-pulpit.jpg"
+            alt="A woman in white waves and smiles from the pulpit while a man in a dark suit laughs into a microphone, the banner behind them."
+            className="aspect-[4/3] w-full rounded-sm object-cover"
+            width={1600}
+            height={1200}
           />
           <div>
             <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">What to expect</h2>
@@ -121,7 +121,10 @@ export default function VisitPage() {
             <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
               Come as you are. Some dress up, some don’t.
             </p>
-            <Link href="/contact" className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]">
+            <Link
+              href="/contact"
+              className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
+            >
               Tell us you’re coming
             </Link>
           </div>

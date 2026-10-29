@@ -172,6 +172,7 @@ export type Sermon = {
 };
 
 export const sermons: Sermon[] = [
+  { id: "uE70R76hgFs", title: "Another Generation", note: "2026 State of the Church address", here: true },
   { id: "cZKeG1vMnT0", title: "Get the Dirt out of your Well", note: "Revival sermon" },
   { id: "iTYZgzjDUCI", title: "Don’t Let Them Find You Where They Left You", note: "" },
   { id: "ZQc1IB-fdbk", title: "God Blocked It for your Good", note: "Why a thing didn’t work out" },
