@@ -22,12 +22,17 @@ export default function GivePage() {
 
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6" data-reveal>
         {giving.url ? (
-          <a
-            href={giving.url}
-            className="display inline-block rounded-sm bg-rose-deep px-9 py-4 text-[24px] text-cream transition-colors hover:bg-ink"
-          >
-            {giving.label}
-          </a>
+          <>
+            <a
+              href={giving.url}
+              className="display inline-block rounded-sm bg-rose-deep px-9 py-4 text-[24px] text-cream transition-colors hover:bg-ink"
+            >
+              {giving.label}
+            </a>
+            {giving.note && (
+              <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-ink/80">{giving.note}</p>
+            )}
+          </>
         ) : (
           <>
             <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">In the service</h2>
