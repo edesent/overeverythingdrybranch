@@ -214,44 +214,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Giving + the pantry ──────────────────────────────────────── */}
+      {/* ── Giving ─────────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-4 pb-20 pt-4 sm:px-6">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-sm border-t-[6px] border-gold bg-gold-soft p-7 sm:p-10" data-reveal>
-            <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-ink">Giving</h2>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-              Offerings are received in the service, and you can mail a gift to {church.streetNumber} {church.street},{" "}
-              {church.city}, {church.stateCode} <span className="time">{church.zip}</span>.
-            </p>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-              There is no online giving account yet. When the church is ready to set one up, this page is where it goes
-              — one button, and gifts land in the church’s own account.
-            </p>
-            <Link
-              href="/give"
-              className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
-            >
-              How to give
-            </Link>
-          </div>
-
-          <div className="rounded-sm border-t-[6px] border-rose bg-rose-soft p-7 sm:p-10" data-reveal>
-            <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-ink">The food pantry</h2>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-              The ministry was built, as their own words put it, by people “always looking for ways to better reach
-              those in the community.” The pantry is part of that.
-            </p>
-            <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
-              We don’t have the pantry day and hours yet — send them over and they will show up here, and on the
-              calendar, by themselves.
-            </p>
-            <Link
-              href="/contact"
-              className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
-            >
-              Ask about the pantry
-            </Link>
-          </div>
+        <div className="mx-auto max-w-2xl rounded-sm border-t-[6px] border-gold bg-gold-soft p-7 sm:p-10" data-reveal>
+          <h2 className="display text-[clamp(1.9rem,5.2vw,3rem)] text-ink">Giving</h2>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
+            Offerings are received in the service, and you can mail a gift to {church.streetNumber} {church.street},{" "}
+            {church.city}, {church.stateCode} <span className="time">{church.zip}</span>.
+          </p>
+          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
+            You can also give right now by Cash App — <span className="time">$ProphetessDee</span> — just note what
+            you’d like your gift used toward. An official Christ Over Everything online giving platform is on the way,
+            expected in late November 2026.
+          </p>
+          <Link
+            href="/give"
+            className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
+          >
+            How to give
+          </Link>
         </div>
       </section>
 
