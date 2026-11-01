@@ -33,7 +33,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
           <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">Send a message</h2>
           <p className="mt-3 mb-8 text-[1.05rem] leading-relaxed text-ink/75">
-            Questions about Sunday, the revival, the food pantry or giving.
+            Questions about Sunday, the revival, or giving.
           </p>
           <ContactForm />
         </div>
