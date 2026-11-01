@@ -129,7 +129,6 @@ export function ContactForm() {
           <option value="">Choose one</option>
           <option>Visiting on Sunday</option>
           <option>The revival</option>
-          <option>The food pantry</option>
           <option>Giving</option>
           <option>Something else</option>
         </select>
