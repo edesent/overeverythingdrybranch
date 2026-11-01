@@ -15,8 +15,7 @@ export default function GivePage() {
         <div className="mx-auto max-w-4xl">
           <h1 className="display text-[clamp(2.6rem,9vw,5.5rem)] text-ink">Giving</h1>
           <p className="mt-5 max-w-2xl text-[1.15rem] leading-relaxed text-ink/80">
-            Every gift goes to the work of this church in {church.city} — the services, the revival, and the food
-            pantry.
+            Every gift goes to the work of this church in {church.city} — the services and the revival.
           </p>
         </div>
       </section>
