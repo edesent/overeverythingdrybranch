@@ -124,17 +124,17 @@ export const services: Service[] = [
     id: "worship",
     name: "Sunday Worship",
     dow: 0,
-    time24: "11:00",
+    time24: "10:00",
     rule: "Every Sunday",
     note: "Praise, the Word, and prayer. Come as you are.",
   },
   {
     id: "bible-study",
     name: "Bible Study",
-    dow: 3,
+    dow: 4,
     time24: "19:00",
-    rule: "Every Wednesday",
-    note: "Open study around the table.",
+    rule: "Every Thursday",
+    note: "Open study around the table. Suspended during the winter months.",
   },
 ];
 
