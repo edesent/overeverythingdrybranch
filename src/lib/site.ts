@@ -13,7 +13,7 @@
  *    every sermon title and video id below, and both photos.
  *
  * NOT confirmed yet — see "Confirm with the church" in README.md:
- * the service times and the revival dates.
+ * the revival dates.
  */
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://overeverythingdrybranch.elijahdesent.com";
