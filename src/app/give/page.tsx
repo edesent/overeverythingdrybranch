@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Phone from "@/components/Phone";
 import { church, giving } from "@/lib/site";
 
