@@ -172,17 +172,14 @@ export const events: SpecialEvent[] = [
 ];
 
 /**
- * Online giving. Put their real Cash App / Givelify / Tithe.ly / PayPal link
- * in `url` and the Give page shows a button. Leave `url` empty and the page
- * says how to give in person and offers to help set one up.
- *
- * They told the grant form: "Nothing online yet." Nothing was found online
- * either, so this stays empty on purpose.
+ * Online giving. Confirmed by the church, 1 Nov 2026: Cash App is live now
+ * ($ProphetessDee); an official Christ Over Everything online giving
+ * platform is expected in late November 2026.
  */
 export const giving = {
-  provider: "",
-  url: "",
-  label: "Give online",
+  provider: "Cash App",
+  url: "https://cash.app/$ProphetessDee",
+  label: "Give via Cash App",
 };
 
 /**
