@@ -103,12 +103,10 @@ export const pastor = {
  * The regular week. `nth` limits a service to certain weeks of the month
  * (e.g. worship on the first and third Sundays only).
  *
- * TIMES ARE A PLACEHOLDER. Nothing about their schedule is published online.
- * `scheduleConfirmed` keeps the site honest until Pastor Dee sends the real
- * ones: while it is false, every time on the site is labelled as unconfirmed
- * and the home page asks people to call ahead rather than stating a time.
+ * Confirmed by Pastor Dee by text on 31 Oct 2026. Bible Study is suspended
+ * during the winter months — the note on that service says so.
  */
-export const scheduleConfirmed = false;
+export const scheduleConfirmed = true;
 
 export type Service = {
   id: string;
