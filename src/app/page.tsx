@@ -163,9 +163,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── A Sunday in the room ─────────────────────────────────────── */}
+      {/* ── A glimpse of Pastor Dee's 7th Pastoral Anniversary ───────── */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6" data-reveal>
-        <h2 className="display text-[clamp(2rem,6vw,3.4rem)] text-ink">Sunday on {church.street}</h2>
+        <h2 className="display text-[clamp(2rem,6vw,3.4rem)] text-ink">A glimpse of Pastor Dee’s 7th Pastoral Anniversary</h2>
+        <p className="time mt-2 text-[1.05rem] text-ink/70">September 13–15, 2026</p>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-6">
           <img
