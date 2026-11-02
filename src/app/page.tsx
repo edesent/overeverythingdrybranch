@@ -67,13 +67,13 @@ export default function Home() {
       {/* ── A word from Pastor Dee ───────────────────────────────────── */}
       <section className="bg-[linear-gradient(180deg,var(--gold-soft)_0%,var(--paper)_100%)] px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
-          <figure className="relative mx-auto w-full max-w-sm md:max-w-none" data-reveal>
+          <figure className="relative mx-auto w-full max-w-[340px] md:max-w-[380px]" data-reveal>
             <img
-              src={pastor.photo}
-              alt={`${pastor.styled}, smiling, in a navy dress with a gold zipper and gold pendant necklace.`}
-              width={780}
-              height={974}
-              className="aspect-[4/5] w-full rounded-sm object-cover object-top shadow-[0_24px_50px_-20px_rgba(61,24,56,0.7)] ring-4 ring-gold"
+              src={pastor.fullLength.src}
+              alt={pastor.fullLength.alt}
+              width={pastor.fullLength.width}
+              height={pastor.fullLength.height}
+              className="w-full rounded-sm shadow-[0_24px_50px_-20px_rgba(61,24,56,0.7)] ring-4 ring-gold"
             />
             <Image
               src="/photos/christ-over-everything-logo.webp"
@@ -273,11 +273,19 @@ export default function Home() {
 
           <figure>
             <div className="overflow-hidden rounded-sm border-2 border-gold/60">
+              <img
+                src="/photos/church-exterior-building.jpg"
+                alt="The church from Bullard Road: brick front, white columned porch and red steps, with the fellowship wing to the right."
+                width={480}
+                height={270}
+                loading="lazy"
+                className="block aspect-[16/9] w-full border-b-2 border-gold/60 object-cover sm:aspect-[2/1]"
+              />
               <iframe
                 title={`Map of ${church.city}, Georgia`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(`${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`)}&output=embed`}
                 loading="lazy"
-                className="block h-[300px] w-full sm:h-[380px]"
+                className="block h-[240px] w-full sm:h-[280px]"
               />
             </div>
             <figcaption className="time mt-3 text-[1.02rem] text-cream/85">

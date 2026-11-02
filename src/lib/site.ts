@@ -87,6 +87,13 @@ export const pastor = {
   called: "Pastor Dee",
   /** Her studio portrait, off the ministry's Facebook page (cropped from the full-length original). */
   photo: "/photos/pastor-dee.jpg",
+  /** Full-length portrait for "A word from Pastor Dee" on the home page (supplied by Eli 2 Nov 2026). */
+  fullLength: {
+    src: "/photos/pastor-dee-full-length.jpg",
+    alt: "Pastor Daisy Howard, smiling, in a yellow dress with large black polka dots, black puffed sleeves and a black ruffled hem.",
+    width: 800,
+    height: 1426,
+  },
   /**
    * "A word from Pastor Dee" on the home page. DRAFT, written for the demo
    * from what the ministry has said about itself — Pastor Dee should approve
