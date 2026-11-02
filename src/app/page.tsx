@@ -272,15 +272,15 @@ export default function Home() {
           </div>
 
           <figure>
-            <div className="overflow-hidden rounded-sm border-2 border-gold/60">
-              <img
-                src="/photos/church-exterior-building.jpg"
-                alt="The church from Bullard Road: brick front, white columned porch and red steps, with the fellowship wing to the right."
-                width={480}
-                height={270}
-                loading="lazy"
-                className="block aspect-[16/9] w-full border-b-2 border-gold/60 object-cover sm:aspect-[2/1]"
-              />
+            <img
+              src="/photos/church-exterior-building.jpg"
+              alt="The church from Bullard Road: brick front, white columned porch and red steps, with the fellowship wing to the right."
+              width={480}
+              height={270}
+              loading="lazy"
+              className="mb-5 block aspect-[16/9] w-full rounded-sm border-2 border-gold/60 object-cover shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] sm:aspect-[2/1]"
+            />
+            <div className="overflow-hidden rounded-sm border-2 border-gold/60 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]">
               <iframe
                 title={`Map of ${church.city}, Georgia`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(`${church.streetNumber} ${church.street}, ${church.city}, ${church.stateCode} ${church.zip}`)}&output=embed`}
