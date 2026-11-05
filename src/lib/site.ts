@@ -66,8 +66,8 @@ export const heroPhoto = {
 /**
  * The poster beside the banner. Their own flyer for Pastor Dee's State of the
  * Church address, "The City & the Church: A Vision for Macon". Clicking it
- * plays the address itself from YouTube (Another Generation, posted 29 Oct 2026).
- * Swap in the next event's flyer the same way.
+ * plays the address itself from YouTube (Another Generation v2, the enlarged
+ * copy she posted 5 Nov 2026). Swap in the next event's flyer the same way.
  */
 export const heroPoster = {
   src: "/photos/city-and-church-poster.jpg",
@@ -75,7 +75,7 @@ export const heroPoster = {
   width: 1024,
   height: 1525,
   /** Clicking the poster plays this video in the lightbox. */
-  videoId: "uE70R76hgFs",
+  videoId: "u-Cqs_5bPqI",
   caption: "Watch the State of the Church address",
 };
 
@@ -203,14 +203,19 @@ export type Sermon = {
 };
 
 export const sermons: Sermon[] = [
-  { id: "uE70R76hgFs", title: "Another Generation", note: "2026 State of the Church address", here: true },
-  { id: "cZKeG1vMnT0", title: "Get the Dirt out of your Well", note: "Revival sermon" },
+  // "Another Generation v2" on YouTube: the enlarged re-upload that replaced uE70R76hgFs (Pastor Dee, 5 Nov 2026).
+  { id: "u-Cqs_5bPqI", title: "Another Generation", note: "2026 State of the Church address", here: true },
+  { id: "mPuxO0lximE", title: "Count it All Joy", note: "At New Pleasant Grove, September 2026" },
+  { id: "J9ulHIg1iHM", title: "Let’s Get to the other Side", note: "At Mt. Olive Baptist Church, August 2026" },
+  { id: "dG1zTuUAgwc", title: "How to use Praise As a Weapon", note: "A throwback sermon", here: true },
+  { id: "cZKeG1vMnT0", title: "Get the Dirt out of your Well", note: "Revival at Greater Bethel Baptist" },
   { id: "iTYZgzjDUCI", title: "Don’t Let Them Find You Where They Left You", note: "" },
   { id: "ZQc1IB-fdbk", title: "God Blocked It for your Good", note: "Why a thing didn’t work out" },
   { id: "56iY_orhQYU", title: "Get Up, It’s Time to Leave Midian", note: "At St. Matthew Baptist Church" },
   { id: "kuJMwlXFRgI", title: "You Have to Go Through With It", note: "At Saint Luke Baptist Church" },
   { id: "WE3OAv-u8Ww", title: "Deliverance is your portion in this season", note: "" },
   { id: "NqR7gI4Vnmw", title: "Through It All, You Will Survive", note: "" },
+  { id: "QSikVWWjDc4", title: "Face your Giant", note: "From a 2017 sermon" },
   { id: "du_hABmibmU", title: "Learning to be Thankful", note: "At Shiloh Baptist Church" },
   { id: "Xnx6q4XxiKE", title: "Mother’s Day at New Pleasant Grove", note: "May 2026" },
   { id: "Nt8HH0wkjuk", title: "Pastor Dee singing before the sermon", note: "At Christ Over Everything", here: true },
