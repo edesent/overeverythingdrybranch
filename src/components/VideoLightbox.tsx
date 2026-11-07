@@ -11,7 +11,17 @@ import { createPortal } from "react-dom";
  * transforms, and a transformed ancestor would trap a position:fixed overlay
  * inside the section.
  */
-export default function VideoLightbox({ id, title, onClose }: { id: string; title: string; onClose: () => void }) {
+export default function VideoLightbox({
+  id,
+  title,
+  aspect = "landscape",
+  onClose,
+}: {
+  id: string;
+  title: string;
+  aspect?: "landscape" | "portrait";
+  onClose: () => void;
+}) {
   const close = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -34,7 +44,7 @@ export default function VideoLightbox({ id, title, onClose }: { id: string; titl
       onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(30,6,10,0.88)] p-4 backdrop-blur-sm sm:p-8"
     >
-      <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+      <div className={aspect === "portrait" ? "w-full max-w-sm" : "w-full max-w-5xl"} onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-4">
           <p className="display min-w-0 truncate text-[clamp(1.1rem,3vw,1.6rem)] text-cream">{title}</p>
           <button
@@ -46,7 +56,11 @@ export default function VideoLightbox({ id, title, onClose }: { id: string; titl
             Close ✕
           </button>
         </div>
-        <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-4 ring-gold">
+        <div
+          className={`relative w-full overflow-hidden rounded-sm bg-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-4 ring-gold ${
+            aspect === "portrait" ? "aspect-[9/16]" : "aspect-video"
+          }`}
+        >
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
             title={title}
@@ -65,11 +79,13 @@ export default function VideoLightbox({ id, title, onClose }: { id: string; titl
 export function VideoButton({
   id,
   title,
+  aspect = "landscape",
   className,
   children,
 }: {
   id: string;
   title: string;
+  aspect?: "landscape" | "portrait";
   className?: string;
   children: ReactNode;
 }) {
@@ -79,7 +95,7 @@ export function VideoButton({
       <button type="button" onClick={() => setOpen(true)} aria-label={`Play: ${title}`} className={className}>
         {children}
       </button>
-      {open && <VideoLightbox id={id} title={title} onClose={() => setOpen(false)} />}
+      {open && <VideoLightbox id={id} title={title} aspect={aspect} onClose={() => setOpen(false)} />}
     </>
   );
 }

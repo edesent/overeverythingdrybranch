@@ -16,7 +16,7 @@
  * the service times and the revival dates.
  */
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://overeverythingdrybranch.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://christovereverythingministry.com";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
@@ -64,10 +64,8 @@ export const heroPhoto = {
 };
 
 /**
- * The poster beside the banner. Their own flyer for Pastor Dee's State of the
- * Church address, "The City & the Church: A Vision for Macon". Clicking it
- * plays the address itself from YouTube (Another Generation v2, the enlarged
- * copy she posted 5 Nov 2026). Swap in the next event's flyer the same way.
+ * Pastor Dee's flyer for the 28 Oct 2026 State of the Church address. The
+ * event has passed, so it belongs in Recent Happenings rather than the hero.
  */
 export const heroPoster = {
   src: "/photos/city-and-church-poster.jpg",
@@ -77,6 +75,13 @@ export const heroPoster = {
   /** Clicking the poster plays this video in the lightbox. */
   videoId: "u-Cqs_5bPqI",
   caption: "Watch the State of the Church address",
+};
+
+/** A vertical clip Pastor Dee asked us to add on 6 Nov 2026. */
+export const latestShort = {
+  id: "BwlrLYbh8MU",
+  title: "Pastor Dee singing",
+  note: "A recent moment from Pastor Dee",
 };
 
 export const pastor = {
@@ -89,10 +94,10 @@ export const pastor = {
   photo: "/photos/pastor-dee.jpg",
   /** Full-length portrait for "A word from Pastor Dee" on the home page (supplied by Eli 2 Nov 2026). */
   fullLength: {
-    src: "/photos/pastor-dee-full-length.jpg",
-    alt: "Pastor Daisy Howard, smiling, in a yellow dress with large black polka dots, black puffed sleeves and a black ruffled hem.",
-    width: 800,
-    height: 1426,
+    src: "/photos/pastor-dee.jpg",
+    alt: "Pastor Daisy Howard smiling in a blue dress, standing with her hands at her sides.",
+    width: 780,
+    height: 974,
   },
   /**
    * "A word from Pastor Dee" on the home page. DRAFT, written for the demo
@@ -203,11 +208,9 @@ export type Sermon = {
 };
 
 export const sermons: Sermon[] = [
-  // "Another Generation v2" on YouTube: the enlarged re-upload that replaced uE70R76hgFs (Pastor Dee, 5 Nov 2026).
-  { id: "u-Cqs_5bPqI", title: "Another Generation", note: "2026 State of the Church address", here: true },
+  { id: "dG1zTuUAgwc", title: "How to use Praise As a Weapon", note: "A throwback sermon", here: true },
   { id: "mPuxO0lximE", title: "Count it All Joy", note: "At New Pleasant Grove, September 2026" },
   { id: "J9ulHIg1iHM", title: "Let’s Get to the other Side", note: "At Mt. Olive Baptist Church, August 2026" },
-  { id: "dG1zTuUAgwc", title: "How to use Praise As a Weapon", note: "A throwback sermon", here: true },
   { id: "cZKeG1vMnT0", title: "Get the Dirt out of your Well", note: "Revival at Greater Bethel Baptist" },
   { id: "iTYZgzjDUCI", title: "Don’t Let Them Find You Where They Left You", note: "" },
   { id: "ZQc1IB-fdbk", title: "God Blocked It for your Good", note: "Why a thing didn’t work out" },
@@ -216,6 +219,8 @@ export const sermons: Sermon[] = [
   { id: "WE3OAv-u8Ww", title: "Deliverance is your portion in this season", note: "" },
   { id: "NqR7gI4Vnmw", title: "Through It All, You Will Survive", note: "" },
   { id: "QSikVWWjDc4", title: "Face your Giant", note: "From a 2017 sermon" },
+  // This is an address, not a sermon, so it stays out of the home-page preaching showcase.
+  { id: "u-Cqs_5bPqI", title: "Another Generation", note: "2026 State of the Church address", here: true },
   { id: "du_hABmibmU", title: "Learning to be Thankful", note: "At Shiloh Baptist Church" },
   { id: "Xnx6q4XxiKE", title: "Mother’s Day at New Pleasant Grove", note: "May 2026" },
   { id: "Nt8HH0wkjuk", title: "Pastor Dee singing before the sermon", note: "At Christ Over Everything", here: true },

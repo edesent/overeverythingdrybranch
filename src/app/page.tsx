@@ -4,7 +4,17 @@ import Banner from "@/components/Banner";
 import Phone from "@/components/Phone";
 import SermonPlayer from "@/components/SermonPlayer";
 import { VideoButton } from "@/components/VideoLightbox";
-import { church, events, heroPhoto, heroPoster, pastor, scheduleConfirmed, sermons, services } from "@/lib/site";
+import {
+  church,
+  events,
+  heroPhoto,
+  heroPoster,
+  latestShort,
+  pastor,
+  scheduleConfirmed,
+  sermons,
+  services,
+} from "@/lib/site";
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
 /**
@@ -20,7 +30,7 @@ export default function Home() {
   // The revival disappears from the page by itself the day after it ends.
   const revival =
     eventsOn(today)[0] ?? events.filter((e) => e.endsOn >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
-  const featured = sermons.slice(0, 6);
+  const featured = sermons.filter((sermon) => sermon.id !== heroPoster.videoId).slice(0, 6);
 
   return (
     <>
@@ -37,30 +47,13 @@ export default function Home() {
         />
         <div className="hero-veil absolute inset-0 -z-10" />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 xl:grid-cols-[500px_minmax(0,1fr)_400px] xl:gap-0 xl:py-20">
-          {/* The middle column stays empty on desktop: the church porch shows through it. */}
-          <div>
+        <div className="mx-auto flex min-h-[520px] max-w-6xl items-center px-4 py-16 sm:min-h-[620px] sm:px-6 xl:py-20">
+          <div className="w-full max-w-[560px]">
             <Banner />
             <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
               {church.city.toUpperCase()}, {church.state.toUpperCase()} · SINCE {church.founded.split(" ")[1]}
             </p>
           </div>
-
-          <figure className="mx-auto w-full max-w-sm xl:col-start-3 xl:max-w-none">
-            <VideoButton id={heroPoster.videoId} title={heroPoster.caption} className="group block w-full">
-              <img
-                src={heroPoster.src}
-                alt={heroPoster.alt}
-                width={heroPoster.width}
-                height={heroPoster.height}
-                fetchPriority="high"
-                className="w-full rounded-sm shadow-[0_30px_60px_-20px_rgba(10,2,4,0.95)] ring-4 ring-gold transition-transform duration-500 group-hover:-translate-y-1"
-              />
-              <span className="display block mt-4 text-center text-[18px] tracking-[0.04em] text-gold-soft underline decoration-gold/60 underline-offset-[6px] group-hover:text-cream">
-                {heroPoster.caption}
-              </span>
-            </VideoButton>
-          </figure>
         </div>
       </section>
 
@@ -160,6 +153,64 @@ export default function Home() {
           <a href={church.youtube} className="display text-[20px] text-rose-deep underline underline-offset-[6px]">
             Subscribe on YouTube
           </a>
+        </div>
+      </section>
+
+      {/* ── Recent happenings: past event + Pastor Dee's new clip ───── */}
+      <section className="bg-gold-soft px-4 py-16 sm:px-6 sm:py-20" data-reveal>
+        <div className="mx-auto max-w-6xl">
+          <p className="display text-[15px] tracking-[0.22em] text-rose-deep">FROM THE MINISTRY</p>
+          <h2 className="display mt-3 text-[clamp(2rem,6vw,3.4rem)] text-ink">Recent happenings</h2>
+
+          <div className="mt-10 grid items-start gap-10 md:grid-cols-2 md:gap-14">
+            <article>
+              <VideoButton
+                id={latestShort.id}
+                title={latestShort.title}
+                aspect="portrait"
+                className="group relative mx-auto block aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-sm bg-ink ring-4 ring-gold"
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${latestShort.id}/hq2.jpg`}
+                  alt=""
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(40,8,12,0.6)_100%)]" />
+                <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-rose-deep shadow-[0_10px_30px_-6px_rgba(20,4,8,0.8)] ring-4 ring-gold transition-colors group-hover:bg-flame">
+                  <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-cream" aria-hidden="true">
+                    <path d="M7 4.5v15l12.5-7.5z" />
+                  </svg>
+                </span>
+              </VideoButton>
+              <h3 className="bill-line mt-6 text-[clamp(1.6rem,4vw,2.2rem)] text-ink">{latestShort.title}</h3>
+              <p className="mt-2 text-ink/70">{latestShort.note}</p>
+            </article>
+
+            <article>
+              <VideoButton id={heroPoster.videoId} title={heroPoster.caption} className="group block w-full text-left">
+                <img
+                  src={heroPoster.src}
+                  alt={heroPoster.alt}
+                  width={heroPoster.width}
+                  height={heroPoster.height}
+                  loading="lazy"
+                  className="mx-auto w-full max-w-[380px] rounded-sm shadow-[0_24px_50px_-20px_rgba(61,24,56,0.7)] ring-4 ring-gold transition-transform duration-500 group-hover:-translate-y-1"
+                />
+                <span className="display mt-6 block text-[14px] tracking-[0.18em] text-rose-deep">
+                  PAST EVENT · OCTOBER 28, 2026
+                </span>
+                <span className="bill-line mt-2 block text-[clamp(1.6rem,4vw,2.2rem)] text-ink">
+                  The City &amp; the Church
+                </span>
+                <span className="display mt-3 block text-[19px] text-rose-deep underline underline-offset-[6px]">
+                  {heroPoster.caption}
+                </span>
+              </VideoButton>
+            </article>
+          </div>
         </div>
       </section>
 
