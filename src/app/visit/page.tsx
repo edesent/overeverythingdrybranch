@@ -45,6 +45,14 @@ export default function VisitPage() {
                 </span>
               </div>
               <p className="mt-1 text-ink/70">{s.note}</p>
+              {s.dialIn && (
+                <a
+                  href={`tel:+1${s.dialIn.replace(/\D/g, "")}`}
+                  className="time mt-2 inline-block text-[1.15rem] text-rose-deep underline underline-offset-4"
+                >
+                  Dial in: {s.dialIn}
+                </a>
+              )}
             </li>
           ))}
         </ul>

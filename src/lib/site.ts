@@ -128,6 +128,8 @@ export type Service = {
   nth?: number[];
   rule: string;
   note: string;
+  /** Held by phone: the number to dial, shown as a tap-to-call link. */
+  dialIn?: string;
 };
 
 export const services: Service[] = [
@@ -146,6 +148,16 @@ export const services: Service[] = [
     time24: "19:00",
     rule: "Every Thursday",
     note: "Open study around the table. Suspended during the winter months.",
+  },
+  {
+    // From her Weekly Prayer Call flyer (Facebook, Nov 2026); the guest changes weekly, the call doesn't.
+    id: "prayer-call",
+    name: "Prayer Call",
+    dow: 6,
+    time24: "21:00",
+    rule: "Every Saturday",
+    note: "By phone, from anywhere, hosted by Pastor Dee. Come expecting, come believing, come ready for God to move.",
+    dialIn: "774-773-4588",
   },
 ];
 

@@ -314,6 +314,14 @@ export default function Home() {
                   <span className="time text-[clamp(1.05rem,3vw,1.4rem)] text-gold">
                     {s.rule} · {fmtTime(s.time24)}
                   </span>
+                  {s.dialIn && (
+                    <a
+                      href={`tel:+1${s.dialIn.replace(/\D/g, "")}`}
+                      className="time basis-full text-[1.05rem] text-cream/80 underline decoration-gold underline-offset-4"
+                    >
+                      By phone · dial {s.dialIn}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
