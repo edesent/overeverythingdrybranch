@@ -171,14 +171,12 @@ export const events: SpecialEvent[] = [
   {
     id: "end-of-year-revival",
     title: "End of Year Revival",
-    // The form said "first friday in December twenty twenty six" — that is
-    // Friday 4 December 2026. How many nights it runs is not confirmed; this
-    // assumes the one night and expires the next morning.
+    // Confirmed by Pastor Dee on 6 Nov 2026: Friday, December 4 at 6:30pm.
+    // One-night event; it expires from the site the following morning.
     start: "2026-12-04",
     endsOn: "2026-12-04",
-    // No start time: nobody told us one, so the page asks rather than guesses.
-    when: "Evening — call the church for the start time",
-    summary: "Closing out the year the way this church began it — in revival.",
+    time24: "18:30",
+    summary: "Our annual End of Year Revival, with random holiday gift card giveaways.",
     href: "/revival",
   },
 ];
