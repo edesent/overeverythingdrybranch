@@ -47,7 +47,8 @@ export default function Home() {
         />
         <div className="hero-veil absolute inset-0 -z-10" />
 
-        <div className="mx-auto flex min-h-[520px] max-w-6xl items-center px-4 py-16 sm:min-h-[620px] sm:px-6 xl:py-20">
+        {/* On phones the banner sits at the top so the church porch shows below it. */}
+        <div className="mx-auto flex min-h-[560px] max-w-6xl items-start px-4 pb-16 pt-8 sm:min-h-[620px] sm:items-center sm:px-6 sm:py-16 xl:py-20">
           <div className="w-full max-w-[560px]">
             <Banner />
             <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
