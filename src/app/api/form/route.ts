@@ -1,14 +1,16 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
-import { church } from "@/lib/site";
+import { church, siteUrl } from "@/lib/site";
 
 /**
  * One endpoint for every form on the site: prayer requests and contact.
  * Add a kind (e.g. "pantry", "ride") by writing another *Message() function
  * below and a branch in POST.
  *
- * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
- * they reach the pastor's phone in seconds. Until that is set the endpoint
+ * Messages are emailed to the pastor through Resend (RESEND_API_KEY, FORM_TO,
+ * optional FORM_FROM), with Reply-To set to the visitor when they left an email.
+ * If FORM_WEBHOOK_URL (a Slack or Teams incoming webhook) is set, they go there
+ * too. Until one of those is set the endpoint
  * answers 503 and the form honestly tells people to call the church.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
@@ -20,7 +22,7 @@ import { church } from "@/lib/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || "";
+const SECRET = process.env.FORM_SECRET || process.env.RESEND_API_KEY || process.env.FORM_WEBHOOK_URL || "";
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 1000 * 60 * 60 * 6;
 
@@ -121,6 +123,27 @@ function contactMessage(b: Body) {
   };
 }
 
+// The messages are written in Slack markdown; strip the marks for a plain email.
+const plain = (t: string) =>
+  t.replace(/\*([^*\n]+)\*/g, "$1").replace(/(^|\n)_([^_\n]+)_/g, "$1$2").replace(/(^|\n)>/g, "$1");
+
+async function sendEmail(key: string, to: string, text: string, contact: string) {
+  const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact) ? contact : undefined;
+  const subject = plain(text.split("\n")[0]).replace(` — ${church.short} website`, "");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.FORM_FROM || `${church.short} website <forms@dfd.llc>`,
+      to: to.split(",").map((a) => a.trim()),
+      subject: `[Website] ${subject}`,
+      text: `${plain(text)}\n\n—\nSent from the form on ${siteUrl}.${replyTo ? " Reply to this email to answer them." : ""}`,
+      ...(replyTo && { reply_to: replyTo }),
+    }),
+  });
+  if (!res.ok) throw new Error(`resend ${res.status}`);
+}
+
 export async function POST(request: Request) {
   const raw = await request.text();
   if (raw.length > 12_000) return NextResponse.json({ error: "Too long." }, { status: 413 });
@@ -148,8 +171,10 @@ export async function POST(request: Request) {
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
 
+  const resendKey = process.env.RESEND_API_KEY;
+  const to = process.env.FORM_TO;
   const webhook = process.env.FORM_WEBHOOK_URL;
-  if (!webhook) {
+  if (!(resendKey && to) && !webhook) {
     return NextResponse.json(
       {
         error:
@@ -160,12 +185,18 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: built.text }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
+    if (resendKey && to) {
+      const replyTo = body.kind === "contact" ? clean(body.email, 120) : clean(body.contact, 120);
+      await sendEmail(resendKey, to, built.text, replyTo);
+    }
+    if (webhook) {
+      const res = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: built.text }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    }
   } catch {
     return NextResponse.json(
       { error: "We couldn’t send that just now. Please call the church instead." },

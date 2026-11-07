@@ -11,12 +11,11 @@
  *    gmail address and the Facebook link.
  *  - Their YouTube channel, youtube.com/@prophetessdee.ministry (27 videos):
  *    every sermon title and video id below, and both photos.
- *
- * NOT confirmed yet — see "Confirm with the church" in README.md:
- * the service times and the revival dates.
+ *  - Confirmed by the church: service times (31 Oct 2026), and the revival
+ *    date and time (Pastor Dee's text, 6 Nov 2026).
  */
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://christovereverythingministry.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.christovereverythingministry.com";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
@@ -171,14 +170,12 @@ export const events: SpecialEvent[] = [
   {
     id: "end-of-year-revival",
     title: "End of Year Revival",
-    // The form said "first friday in December twenty twenty six" — that is
-    // Friday 4 December 2026. How many nights it runs is not confirmed; this
-    // assumes the one night and expires the next morning.
+    // Pastor Dee, text of 6 Nov 2026: "December fourth @ 6:30pm … our annual
+    // end of year revival with random holiday gift card giveaways".
     start: "2026-12-04",
     endsOn: "2026-12-04",
-    // No start time: nobody told us one, so the page asks rather than guesses.
-    when: "Evening — call the church for the start time",
-    summary: "Closing out the year the way this church began it — in revival.",
+    time24: "18:30",
+    summary: "Our annual End of Year Revival, with random holiday gift card giveaways.",
     href: "/revival",
   },
 ];
