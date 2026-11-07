@@ -59,9 +59,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-cream/15 pt-6 text-sm text-cream/55">
-          {pastor.styled}, Pastor · {church.name}, {church.city}, {church.state}
-        </p>
+        <div className="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-cream/15 pt-6 text-sm text-cream/55">
+          <p>
+            {pastor.styled}, Pastor · {church.name}, {church.city}, {church.state}
+          </p>
+          <a href="https://www.elijahdesent.com" className="underline-offset-4 hover:text-cream/80 hover:underline">
+            Church website development by Elijah Desent
+          </a>
+        </div>
       </div>
     </footer>
   );
