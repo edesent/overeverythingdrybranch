@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FacebookVideo from "@/components/FacebookVideo";
 import YouTube from "@/components/YouTube";
 import { church, pastor, sermons, type Sermon } from "@/lib/site";
 
@@ -18,8 +19,8 @@ export default function SermonsPage() {
           <h1 className="display text-[clamp(2.6rem,9vw,5.5rem)] text-ink">Sermons</h1>
           <p className="mt-5 max-w-2xl text-[1.1rem] leading-relaxed text-ink/80">
             {pastor.styled} — {pastor.called} — preaches at Christ Over Everything and as a guest across middle Georgia.
-            Every one is from the ministry’s own YouTube channel, under the titles she gave it — tap one and it plays
-            right here.
+            Every one is from the ministry’s own YouTube channel or Facebook page, under the titles she gave it — tap one
+            and it plays right here.
           </p>
         </div>
       </section>
@@ -52,7 +53,7 @@ function List({ items }: { items: Sermon[] }) {
     <ul className="mt-6 grid gap-x-6 gap-y-10 border-t-4 border-gold pt-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((s) => (
         <li key={s.id}>
-          <YouTube id={s.id} title={s.title} />
+          {s.facebook ? <FacebookVideo href={s.facebook} title={s.title} /> : <YouTube id={s.id} title={s.title} />}
           <h3 className="bill-line mt-4 text-[clamp(1.35rem,3.6vw,1.75rem)] text-ink">{s.title}</h3>
           {s.note && <p className="mt-1 text-xs uppercase tracking-[0.14em] text-rose-deep/80">{s.note}</p>}
         </li>

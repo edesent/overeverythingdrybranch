@@ -30,7 +30,7 @@ export default function Home() {
   // The revival disappears from the page by itself the day after it ends.
   const revival =
     eventsOn(today)[0] ?? events.filter((e) => e.endsOn >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
-  const featured = sermons.filter((sermon) => sermon.id !== heroPoster.videoId).slice(0, 6);
+  const featured = sermons.filter((sermon) => sermon.id !== heroPoster.videoId && !sermon.facebook).slice(0, 6);
 
   return (
     <>
@@ -47,8 +47,8 @@ export default function Home() {
         />
         <div className="hero-veil absolute inset-0 -z-10" />
 
-        {/* On phones the banner sits at the top so the church porch shows below it. */}
-        <div className="mx-auto flex min-h-[560px] max-w-6xl items-start px-4 pb-16 pt-8 sm:min-h-[620px] sm:items-center sm:px-6 sm:py-16 xl:py-20">
+        {/* Below xl the banner sits at the top so the church porch shows below it; from xl it moves left of the porch. */}
+        <div className="mx-auto flex min-h-[560px] max-w-6xl items-start justify-center px-4 pb-16 pt-8 sm:min-h-[780px] sm:px-6 sm:pt-12 xl:min-h-[620px] xl:items-center xl:justify-start xl:py-20">
           <div className="w-full max-w-[560px]">
             <Banner />
             <p className="display mt-6 text-center text-[15px] tracking-[0.24em] text-gold-soft sm:text-[17px]">
@@ -246,14 +246,14 @@ export default function Home() {
             className="aspect-[4/3] w-full rounded-sm object-cover md:col-span-2"
           />
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 md:grid-cols-5">
           <img
             src="/photos/a-song-from-the-pulpit.jpg"
             alt="A young man in a three-piece suit with a white flower on his lapel singing into a microphone beside the pulpit."
             width={1600}
             height={900}
             loading="lazy"
-            className="aspect-video w-full rounded-sm object-cover"
+            className="aspect-video w-full rounded-sm object-cover md:col-span-2"
           />
           <img
             src="/photos/revival-sanctuary.jpg"
@@ -261,8 +261,19 @@ export default function Home() {
             width={1280}
             height={720}
             loading="lazy"
-            className="aspect-video w-full rounded-sm object-cover"
+            className="aspect-video w-full rounded-sm object-cover md:col-span-2"
           />
+          {/* Sent by Pastor Dee, 6 Nov 2026. Absolutely placed so the portrait takes the row's height instead of setting it. */}
+          <div className="relative col-span-2 aspect-[4/3] md:col-span-1 md:aspect-auto">
+            <img
+              src="/photos/pastor-cabiness.jpg"
+              alt="Pastor Christopher Cabiness, in a blue suit, speaking into a microphone on the platform under the banner We Have Come This Far By Faith."
+              width={909}
+              height={1499}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full rounded-sm object-cover object-top"
+            />
+          </div>
         </div>
       </section>
 

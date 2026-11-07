@@ -202,6 +202,8 @@ export type Sermon = {
   title: string;
   note: string;
   here?: boolean;
+  /** Set for a video on their Facebook page instead of YouTube; `id` is then just a key. */
+  facebook?: string;
 };
 
 export const sermons: Sermon[] = [
@@ -223,6 +225,14 @@ export const sermons: Sermon[] = [
   { id: "Nt8HH0wkjuk", title: "Pastor Dee singing before the sermon", note: "At Christ Over Everything", here: true },
   { id: "uU2uDsg27PE", title: "Pastor Paul Kelley in Revival", note: "At Christ Over Everything", here: true },
   { id: "krK5lEdLMo0", title: "Pastor Barry Mitchell in Revival", note: "At Christ Over Everything", here: true },
+  // Sent by Pastor Dee, 6 Nov 2026 ("put him with Pastor Mitchell under revivals").
+  {
+    id: "fb-1492342042691323",
+    title: "Pastor Christopher Cabiness in Revival",
+    note: "At Christ Over Everything",
+    here: true,
+    facebook: "https://www.facebook.com/reel/1492342042691323/",
+  },
 ];
 
 /**
