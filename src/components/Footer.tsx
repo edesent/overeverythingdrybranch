@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Phone from "./Phone";
+import VisitorCounter from "./VisitorCounter";
 import { church, nav, pastor } from "@/lib/site";
 
 export default function Footer() {
@@ -63,6 +64,7 @@ export default function Footer() {
           <p>
             {pastor.styled}, Pastor · {church.name}, {church.city}, {church.state}
           </p>
+          <VisitorCounter />
           <a href="https://www.elijahdesent.com" className="underline-offset-4 hover:text-cream/80 hover:underline">
             Church website development by Elijah Desent
           </a>

@@ -62,13 +62,24 @@ export default function VideoLightbox({
           }`}
         >
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
             title={title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             className="absolute inset-0 h-full w-full"
           />
         </div>
+        {/* YouTube refuses in-page playback for some videos (a music claim, for one); this always works. */}
+        <a
+          href={`https://www.youtube.com/watch?v=${id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="mt-3 inline-block text-[15px] text-cream/80 underline underline-offset-4 hover:text-cream"
+        >
+          Not playing? Watch it on YouTube
+        </a>
       </div>
     </div>,
     document.body,
