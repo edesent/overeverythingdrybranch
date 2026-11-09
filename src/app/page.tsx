@@ -317,7 +317,7 @@ export default function Home() {
                   {s.dialIn && (
                     <a
                       href={`tel:+1${s.dialIn.replace(/\D/g, "")}`}
-                      className="time basis-full text-[1.05rem] text-cream/80 underline decoration-gold underline-offset-4"
+                      className="time basis-full text-[1.35rem] text-cream underline decoration-gold underline-offset-4"
                     >
                       By phone · dial {s.dialIn}
                     </a>
