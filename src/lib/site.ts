@@ -253,6 +253,8 @@ export const sermons: Sermon[] = [
     note: "At Christ Over Everything (old Sanctuary)",
     here: true,
   },
+  // Pastor Dee's text, 9 Nov 2026: "did you pull over the video ... Teaching Bible study at NPG".
+  { id: "3hmt0I5B1_U", title: "Teaching Bible Study", note: "At New Pleasant Grove, October 2025" },
 ];
 
 /**
