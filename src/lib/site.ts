@@ -245,6 +245,14 @@ export const sermons: Sermon[] = [
     here: true,
     facebook: "https://www.facebook.com/reel/1492342042691323/",
   },
+  // Pastor Dee's text, 9 Nov 2026: "a couple more videos ... to the other 19 already referenced".
+  { id: "4VfInjZ4xOc", title: "Do the Math", note: "From October 2025", here: true },
+  {
+    id: "_0GeGIEo4qs",
+    title: "Pastor Abraham Crockett in Revival",
+    note: "At Christ Over Everything (old Sanctuary)",
+    here: true,
+  },
 ];
 
 /**
