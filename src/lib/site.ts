@@ -218,6 +218,12 @@ export type Sermon = {
   here?: boolean;
   /** Set for a video on their Facebook page instead of YouTube; `id` is then just a key. */
   facebook?: string;
+  /**
+   * A correction notice shown under this sermon only. Pastor Dee's text,
+   * 10 Nov 2026: she misspoke in the sermon about an Obama-era policy and
+   * wants the record set straight for anyone watching.
+   */
+  disclaimer?: string;
 };
 
 export const sermons: Sermon[] = [
