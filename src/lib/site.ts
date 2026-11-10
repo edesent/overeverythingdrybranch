@@ -44,6 +44,8 @@ export const church = {
   mapsUrl: "https://www.google.com/maps?q=5600+Bullard+Road,+Dry+Branch,+GA+31020",
   facebook: "https://www.facebook.com/prophetessdee.ministry",
   youtube: "https://www.youtube.com/@prophetessdee.ministry",
+  /** Pastor Dee's text, 9 Nov 2026: a podcast channel to follow alongside FB and YouTube. */
+  podcast: "https://youtube.com/post/UgkxZ-y31XpUDFhdHeXs0WW1P36siYK7O3Ih?si=7NYUwTsr08ra4nut",
 };
 
 /**
