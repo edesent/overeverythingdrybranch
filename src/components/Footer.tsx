@@ -52,6 +52,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href={church.podcast} className="text-cream/80 underline-offset-4 hover:underline">
+                  Podcast
+                </a>
+              </li>
+              <li>
                 <Link href="/contact" className="text-cream/80 underline-offset-4 hover:underline">
                   Send a prayer request
                 </Link>
