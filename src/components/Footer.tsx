@@ -30,7 +30,7 @@ export default function Footer() {
             <ul className="mt-2 space-y-1">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-cream/80 underline-offset-4 hover:underline">
+                  <Link href={n.href} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                     {n.label}
                   </Link>
                 </li>
