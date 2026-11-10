@@ -257,6 +257,10 @@ export const sermons: Sermon[] = [
   },
   // Pastor Dee's text, 9 Nov 2026: "did you pull over the video ... Teaching Bible study at NPG".
   { id: "3hmt0I5B1_U", title: "Teaching Bible Study", note: "At New Pleasant Grove, October 2025" },
+  // Pastor Dee's text, 10 Nov 2026: found this one on YouTube and asked for it to be added.
+  { id: "XGPC5XysWvA", title: "When the Church goes back to being the Church", note: "" },
+  // Pastor Dee's text, 10 Nov 2026: "This one needs to be on the website. It's Pastor Shedrick Ellington in revival".
+  { id: "ampnE3P6SJc", title: "Pastor Shedrick Ellington in Revival", note: "At Christ Over Everything", here: true },
 ];
 
 /**
