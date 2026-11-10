@@ -42,22 +42,22 @@ export default function Footer() {
             <h2 className="display text-[19px] text-gold">Follow along</h2>
             <ul className="mt-2 space-y-1">
               <li>
-                <a href={church.facebook} className="text-cream/80 underline-offset-4 hover:underline">
+                <a href={church.facebook} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                   Facebook
                 </a>
               </li>
               <li>
-                <a href={church.youtube} className="text-cream/80 underline-offset-4 hover:underline">
+                <a href={church.youtube} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                   YouTube
                 </a>
               </li>
               <li>
-                <a href={church.podcast} className="text-cream/80 underline-offset-4 hover:underline">
+                <a href={church.podcast} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                   Podcast
                 </a>
               </li>
               <li>
-                <Link href="/contact" className="text-cream/80 underline-offset-4 hover:underline">
+                <Link href="/contact" className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                   Send a prayer request
                 </Link>
               </li>
