@@ -56,6 +56,9 @@ function List({ items }: { items: Sermon[] }) {
           {s.facebook ? <FacebookVideo href={s.facebook} title={s.title} /> : <YouTube id={s.id} title={s.title} />}
           <h3 className="bill-line mt-4 text-[clamp(1.35rem,3.6vw,1.75rem)] text-ink">{s.title}</h3>
           {s.note && <p className="mt-1 text-xs uppercase tracking-[0.14em] text-rose-deep/80">{s.note}</p>}
+          {s.disclaimer && (
+            <p className="mt-2 border-l-4 border-gold pl-3 text-sm leading-relaxed text-ink/70">{s.disclaimer}</p>
+          )}
         </li>
       ))}
     </ul>
