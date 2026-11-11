@@ -268,6 +268,7 @@ export const sermons: Sermon[] = [
     id: "XGPC5XysWvA",
     title: "When the Church goes back to being the Church",
     note: "",
+    here: true,
     // Pastor Dee's text, 10 Nov 2026: a correction to something she said in the sermon.
     disclaimer:
       "A note on this sermon: President Obama publicly supported same-sex marriage, his administration backed the plaintiffs in the Supreme Court litigation, his Justice Department took part in litigation supporting marriage equality, and he celebrated the Court's decision — but he did not sign a law making same-sex marriage legal.",
