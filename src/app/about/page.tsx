@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { church, pastor, statementOfFaith } from "@/lib/site";
+import { church, pastor } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
