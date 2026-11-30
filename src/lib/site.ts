@@ -284,16 +284,16 @@ export const sermons: Sermon[] = [
 ];
 
 /**
- * Their statement of faith, word for word from their old site. Six points.
+ * Their statement of faith, word for word from Pastor Dee's supplied printout. Six points.
  * Shown on /about.
  */
 export const statementOfFaith = [
-  "We believe the Holy Bible to be the authoritative, infallible and irrefutable spoken Word of God written by Holy men inspired by God.",
+  "We believe the Holy Bible to be the authoritative, infallible and irrefutable spoken Word of God written by holy men inspired by God.",
   "We believe the Holy Bible to be the roadmap of life which will guide us and direct us through life.",
-  "We believe that all born again Believers should seek to be filled inwardly with power from on high thereby being equipped to fight the good fight of faith.",
+  "We believe that all born again believers should seek to be filled inwardly with power from on high thereby being equipped to fight the good fight of faith.",
   "We believe in confession and repentance of one’s sins to the Heavenly Father.",
   "We believe that water baptism is necessary and that the mindset afterwards to walk in the newness of life is attainable.",
-  "We believe Jesus Christ was born a natural life, lived and then died by crucifixion, arose again the 3rd day with all power in His hands and is alive for evermore.",
+  "We believe that Jesus Christ is the Son of God and was born a natural life, lived and then died by crucifixion, arose again the 3rd day with all power in His hands and is alive for evermore.",
 ];
 
 /** Keep labels short: long uppercase labels wrap and break the header on phones. */

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { church, pastor } from "@/lib/site";
+import { church, pastor, statementOfFaith } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -51,6 +51,27 @@ export default function AboutPage() {
               Hear her preach
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section id="statement-of-faith" className="border-y-2 border-ink/15 bg-cream" data-reveal>
+        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+          <p className="display text-[16px] uppercase tracking-[0.18em] text-rose-deep">What we believe</p>
+          <h2 className="display mt-2 text-[clamp(1.8rem,5vw,2.8rem)] text-ink">Statement of Faith</h2>
+          <p className="mt-5 max-w-3xl text-[1.1rem] leading-relaxed text-ink/85">
+            Christ Over Everything Ministry is committed to putting Jesus Christ first and seeking out His guidance in
+            all situations.
+          </p>
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2">
+            {statementOfFaith.map((line, i) => (
+              <li key={line} className="border-l-4 border-gold bg-wall/70 px-5 py-5">
+                <span className="display text-[1rem] uppercase tracking-[0.14em] text-rose-deep">
+                  We believe · {String(i + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-2 text-[1.02rem] leading-relaxed text-ink/80">{line}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
