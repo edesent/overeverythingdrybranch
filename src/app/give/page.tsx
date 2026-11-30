@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Phone from "@/components/Phone";
-import { church, giving } from "@/lib/site";
+import { church, giving, restorationProject } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Giving",
