@@ -196,13 +196,19 @@ export const events: SpecialEvent[] = [
 
 /**
  * Online giving. Confirmed by the church, 1 Nov 2026: Cash App is live now
- * ($ProphetessDee); an official Christ Over Everything online giving
- * platform is expected in late November 2026.
+ * ($ProphetessDee). Pastor Dee's text, 30 Nov 2026: the official online
+ * giving platform has arrived — a Zeffy donation form for "The Restoration
+ * Project" — and goes on this page too.
  */
 export const giving = {
   provider: "Cash App",
   url: "https://cash.app/$ProphetessDee",
   label: "Give via Cash App",
+};
+
+export const restorationProject = {
+  label: "The Restoration Project",
+  url: "https://www.zeffy.com/en-US/donation-form/the-restoration-project",
 };
 
 /**
