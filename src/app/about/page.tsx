@@ -54,24 +54,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y-2 border-ink/15 bg-cream" data-reveal>
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-          <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">What we believe</h2>
-          <p className="mt-4 text-[1.1rem] leading-relaxed text-ink/85">
-            Christ Over Everything Ministry is committed to putting Jesus Christ first and seeking out his guidance in
-            all situations.
-          </p>
-          <ol className="mt-8 space-y-6">
-            {statementOfFaith.map((line, i) => (
-              <li key={i} className="flex gap-5">
-                <span className="display shrink-0 text-[1.8rem] leading-none text-rose">{i + 1}</span>
-                <p className="text-[1.05rem] leading-relaxed text-ink/80">{line}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6" data-reveal>
         <h2 className="display text-[clamp(1.8rem,5vw,2.8rem)] text-ink">The banner</h2>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
