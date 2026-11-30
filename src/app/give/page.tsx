@@ -49,11 +49,16 @@ export default function GivePage() {
         </p>
 
         <div className="mt-12 border-l-4 border-rose bg-cream p-6">
-          <h2 className="display text-[clamp(1.5rem,4vw,2.1rem)] text-ink">Online giving platform coming soon</h2>
+          <h2 className="display text-[clamp(1.5rem,4vw,2.1rem)] text-ink">Online giving platform</h2>
           <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/80">
-            An official Christ Over Everything online giving platform is on the way, expected in late November 2026.
-            Until then, give using Cash App above.
+            Give online through {restorationProject.label}.
           </p>
+          <a
+            href={restorationProject.url}
+            className="display mt-5 inline-block rounded-sm bg-rose-deep px-9 py-4 text-[24px] text-cream transition-colors hover:bg-ink"
+          >
+            Give to {restorationProject.label}
+          </a>
         </div>
 
         <p className="mt-12 text-[1.05rem] text-ink/75">
