@@ -184,11 +184,12 @@ export const events: SpecialEvent[] = [
   {
     id: "end-of-year-revival",
     title: "End of Year Revival",
-    // Pastor Dee, text of 6 Nov 2026: "December fourth @ 6:30pm … our annual
-    // end of year revival with random holiday gift card giveaways".
-    start: "2026-12-04",
-    endsOn: "2026-12-04",
-    time24: "18:30",
+    // Pastor Dee, text of 30 Nov 2026: corrected from December 4th to
+    // "December 2 at seven p.m." — our annual end of year revival with
+    // random holiday gift card giveaways.
+    start: "2026-12-02",
+    endsOn: "2026-12-02",
+    time24: "19:00",
     summary: "Our annual End of Year Revival, with random holiday gift card giveaways.",
     href: "/revival",
   },
