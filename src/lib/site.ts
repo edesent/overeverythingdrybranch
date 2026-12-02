@@ -43,6 +43,8 @@ export const church = {
   phoneB64: "NDc4MjA3NzY1Ng==",
   mapsUrl: "https://www.google.com/maps?q=5600+Bullard+Road,+Dry+Branch,+GA+31020",
   facebook: "https://www.facebook.com/prophetessdee.ministry",
+  instagram: "https://www.instagram.com/coem_pastordee/",
+  instagramHandle: "@coem_pastordee",
   youtube: "https://www.youtube.com/@prophetessdee.ministry",
   /** Pastor Dee's text, 9 Nov 2026: a podcast channel to follow alongside FB and YouTube. */
   podcast: "https://podpoint.com/christ-over-everything-church/making-it-on-broken-pieces",

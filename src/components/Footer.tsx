@@ -47,6 +47,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href={church.instagram} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
+                  Instagram · {church.instagramHandle}
+                </a>
+              </li>
+              <li>
                 <a href={church.youtube} className="text-cream/80 underline decoration-rose underline-offset-4 hover:text-cream">
                   YouTube
                 </a>

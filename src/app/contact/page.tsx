@@ -53,6 +53,10 @@ export default function ContactPage() {
             You can also find the ministry on{" "}
             <a href={church.facebook} className="underline decoration-rose underline-offset-4">
               Facebook
+            </a>
+            {", "}
+            <a href={church.instagram} className="underline decoration-rose underline-offset-4">
+              Instagram ({church.instagramHandle})
             </a>{" "}
             and{" "}
             <a href={church.youtube} className="underline decoration-rose underline-offset-4">

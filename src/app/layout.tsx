@@ -64,7 +64,7 @@ const jsonLd = {
   },
   founder: { "@type": "Person", name: pastor.styled },
   foundingDate: "2019-09",
-  sameAs: [church.facebook, church.youtube].filter(Boolean),
+  sameAs: [church.facebook, church.instagram, church.youtube].filter(Boolean),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
