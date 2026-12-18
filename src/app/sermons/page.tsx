@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function SermonsPage() {
   const here = sermons.filter((s) => s.here);
-  const away = sermons.filter((s) => !s.here);
+  const away = sermons.filter((s) => !s.here && !s.more);
+  const more = sermons.filter((s) => s.more);
 
   return (
     <>
