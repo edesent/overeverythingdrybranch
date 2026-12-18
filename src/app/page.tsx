@@ -30,7 +30,11 @@ export default function Home() {
   // The revival disappears from the page by itself the day after it ends.
   const revival =
     eventsOn(today)[0] ?? events.filter((e) => e.endsOn >= today).sort((a, b) => a.start.localeCompare(b.start))[0];
-  const featured = sermons.filter((sermon) => sermon.id !== heroPoster.videoId && !sermon.facebook).slice(0, 6);
+  const spotlight = sermons.filter((sermon) => sermon.feature && !sermon.facebook);
+  const featured = [
+    ...spotlight,
+    ...sermons.filter((sermon) => sermon.id !== heroPoster.videoId && !sermon.facebook && !sermon.more).slice(0, 6),
+  ];
 
   return (
     <>
