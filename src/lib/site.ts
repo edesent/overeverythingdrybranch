@@ -225,6 +225,10 @@ export type Sermon = {
   title: string;
   note: string;
   here?: boolean;
+  /** Listed under "More to watch" on /sermons instead of "In this house" / "Preaching away". */
+  more?: boolean;
+  /** Opens the large player at the top of the home page's sermon section. */
+  feature?: boolean;
   /** Set for a video on their Facebook page instead of YouTube; `id` is then just a key. */
   facebook?: string;
   /**
