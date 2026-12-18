@@ -288,6 +288,22 @@ export const sermons: Sermon[] = [
   },
   // Pastor Dee's text, 10 Nov 2026: "This one needs to be on the website. It's Pastor Shedrick Ellington in revival".
   { id: "ampnE3P6SJc", title: "Pastor Shedrick Ellington in Revival", note: "At Christ Over Everything", here: true },
+  // Added 18 Dec 2026: four more public YouTube videos, listed under "More to watch" on /sermons.
+  // The home page opens its sermon player on the one marked `feature`.
+  { id: "xJJh_d-N0TA", title: "I Am My Mother’s Child", note: "Featured video", more: true, feature: true },
+  {
+    id: "6_mzKWj9p6c",
+    title: "The Bible Uncovered, Episode One (Enhanced Edition)",
+    note: "Episode One · Enhanced edition",
+    more: true,
+  },
+  { id: "glukUcl6m-k", title: "Where Is Leroy? Part Two", note: "Part Two", more: true },
+  {
+    id: "si33cIMXAYI",
+    title: "The Bible Uncovered, Episode One (Original Edition)",
+    note: "Episode One · Original edition",
+    more: true,
+  },
 ];
 
 /**
