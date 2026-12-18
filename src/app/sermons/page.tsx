@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function SermonsPage() {
   const here = sermons.filter((s) => s.here);
-  const away = sermons.filter((s) => !s.here);
+  const away = sermons.filter((s) => !s.here && !s.more);
+  const more = sermons.filter((s) => s.more);
 
   return (
     <>
@@ -34,6 +35,13 @@ export default function SermonsPage() {
         <h2 className="display mt-10 text-[clamp(1.6rem,4.4vw,2.4rem)] text-rose-deep">Preaching away</h2>
         <List items={away} />
       </section>
+
+      {more.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6" data-reveal>
+          <h2 className="display mt-10 text-[clamp(1.6rem,4.4vw,2.4rem)] text-rose-deep">More to watch</h2>
+          <List items={more} />
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <p className="border-l-4 border-gold pl-4 text-[1.05rem] leading-relaxed text-ink/75">
