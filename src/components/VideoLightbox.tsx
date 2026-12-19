@@ -94,7 +94,7 @@ export function VideoButton({
   id,
   title,
   aspect = "landscape",
-  autoplay = true,
+  autoplay = false,
   className,
   children,
 }: {
