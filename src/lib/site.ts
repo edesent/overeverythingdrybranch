@@ -306,7 +306,7 @@ export const sermons: Sermon[] = [
     note: "Episode One · Original edition",
     more: true,
   },
-  { id: "QcayVjsVTiY", title: "The King Who Feared a Baby", note: "", more: true },
+  { id: "QcayVjsVTiY", title: "The King Who Feared a Baby", note: "", more: true, autoplay: false },
 ];
 
 /**
