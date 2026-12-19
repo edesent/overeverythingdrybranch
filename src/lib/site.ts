@@ -229,8 +229,6 @@ export type Sermon = {
   more?: boolean;
   /** Opens the large player at the top of the home page's sermon section. */
   feature?: boolean;
-  /** Set to false to keep a video paused when it opens; anything else autoplays once Play is pressed. */
-  autoplay?: boolean;
   /** Set for a video on their Facebook page instead of YouTube; `id` is then just a key. */
   facebook?: string;
   /**
