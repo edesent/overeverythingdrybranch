@@ -15,13 +15,13 @@ export default function VideoLightbox({
   id,
   title,
   aspect = "landscape",
-  autoplay = true,
+  autoplay = false,
   onClose,
 }: {
   id: string;
   title: string;
   aspect?: "landscape" | "portrait";
-  /** Defaults to true: the video starts once the lightbox opens. Pass false to leave it paused. */
+  /** Defaults to false: the video opens paused until the viewer taps YouTube's Play button. */
   autoplay?: boolean;
   onClose: () => void;
 }) {
