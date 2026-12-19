@@ -94,12 +94,14 @@ export function VideoButton({
   id,
   title,
   aspect = "landscape",
+  autoplay = true,
   className,
   children,
 }: {
   id: string;
   title: string;
   aspect?: "landscape" | "portrait";
+  autoplay?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -109,7 +111,9 @@ export function VideoButton({
       <button type="button" onClick={() => setOpen(true)} aria-label={`Play: ${title}`} className={className}>
         {children}
       </button>
-      {open && <VideoLightbox id={id} title={title} aspect={aspect} onClose={() => setOpen(false)} />}
+      {open && (
+        <VideoLightbox id={id} title={title} aspect={aspect} autoplay={autoplay} onClose={() => setOpen(false)} />
+      )}
     </>
   );
 }
