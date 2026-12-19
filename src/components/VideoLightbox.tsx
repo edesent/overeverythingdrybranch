@@ -15,11 +15,14 @@ export default function VideoLightbox({
   id,
   title,
   aspect = "landscape",
+  autoplay = true,
   onClose,
 }: {
   id: string;
   title: string;
   aspect?: "landscape" | "portrait";
+  /** Defaults to true: the video starts once the lightbox opens. Pass false to leave it paused. */
+  autoplay?: boolean;
   onClose: () => void;
 }) {
   const close = useRef<HTMLButtonElement>(null);
