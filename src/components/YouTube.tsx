@@ -7,11 +7,22 @@ import { VideoButton } from "./VideoLightbox";
  * The thumbnail is hqdefault (always exists, 4:3 with letterbox bars);
  * cropping it to 16:9 drops the bars.
  */
-export default function YouTube({ id, title, priority = false }: { id: string; title: string; priority?: boolean }) {
+export default function YouTube({
+  id,
+  title,
+  priority = false,
+  autoplay = true,
+}: {
+  id: string;
+  title: string;
+  priority?: boolean;
+  autoplay?: boolean;
+}) {
   return (
     <VideoButton
       id={id}
       title={title}
+      autoplay={autoplay}
       className="group relative block aspect-video w-full overflow-hidden rounded-sm bg-ink"
     >
       <img
