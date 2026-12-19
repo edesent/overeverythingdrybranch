@@ -61,7 +61,7 @@ function List({ items }: { items: Sermon[] }) {
     <ul className="mt-6 grid gap-x-6 gap-y-10 border-t-4 border-gold pt-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((s) => (
         <li key={s.id}>
-          {s.facebook ? <FacebookVideo href={s.facebook} title={s.title} /> : <YouTube id={s.id} title={s.title} />}
+          {s.facebook ? <FacebookVideo href={s.facebook} title={s.title} /> : <YouTube id={s.id} title={s.title} autoplay={s.autoplay !== false} />}
           <h3 className="bill-line mt-4 text-[clamp(1.35rem,3.6vw,1.75rem)] text-ink">{s.title}</h3>
           {s.note && <p className="mt-1 text-xs uppercase tracking-[0.14em] text-rose-deep/80">{s.note}</p>}
           {s.disclaimer && (
