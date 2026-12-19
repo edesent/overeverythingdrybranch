@@ -290,6 +290,13 @@ export const sermons: Sermon[] = [
   { id: "ampnE3P6SJc", title: "Pastor Shedrick Ellington in Revival", note: "At Christ Over Everything", here: true },
   // Added 18 Dec 2026: four more public YouTube videos, listed under "More to watch" on /sermons.
   // The home page opens its sermon player on the one marked `feature`.
+  {
+    id: "L8-84Z6uuak",
+    title: "Jesus's Probable Causes of Death — Featuring Pastor Dee",
+    note: "From the treasured archives",
+    disclaimer: "Pastor Dee reflects on what Jesus endured at the Crucifixion. Subscribe to Christ Over Everything Ministry on YouTube for more sermons.",
+    more: true,
+  },
   { id: "xJJh_d-N0TA", title: "I Am My Mother’s Child", note: "Featured video", more: true, feature: true },
   {
     id: "6_mzKWj9p6c",
