@@ -11,7 +11,7 @@ export default function YouTube({
   id,
   title,
   priority = false,
-  autoplay = true,
+  autoplay = false,
 }: {
   id: string;
   title: string;
