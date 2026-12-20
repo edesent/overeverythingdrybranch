@@ -56,10 +56,17 @@ export default function SermonsPage() {
   );
 }
 
+// Keep the episode/edition typography local to these public Sermons cards.
+const documentaryLabels: Record<string, Pick<Sermon, "title" | "note">> = {
+  "6_mzKWj9p6c": { title: "The Bible Uncovered · Episode 1 (a)", note: "Enhanced Edition · 400 Years of Silence" },
+  si33cIMXAYI: { title: "The Bible Uncovered · Episode 1", note: "400 Years of Silence · Original Edition" },
+  QcayVjsVTiY: { title: "The Bible Uncovered · Episode 2", note: "The King Who Feared a Baby" },
+};
+
 function List({ items }: { items: Sermon[] }) {
   return (
     <ul className="mt-6 grid gap-x-6 gap-y-10 border-t-4 border-gold pt-8 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((s) => (
+      {items.map((item) => ({ ...item, ...documentaryLabels[item.id] })).map((s) => (
         <li key={s.id}>
           {s.facebook ? <FacebookVideo href={s.facebook} title={s.title} /> : <YouTube id={s.id} title={s.title} />}
           {s.title.startsWith("The Bible Uncovered") ? (
