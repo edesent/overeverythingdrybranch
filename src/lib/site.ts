@@ -291,6 +291,12 @@ export const sermons: Sermon[] = [
   // Added 18 Dec 2026: four more public YouTube videos, listed under "More to watch" on /sermons.
   // The home page opens its sermon player on the one marked `feature`.
   {
+    id: "KITnc_17AqE",
+    title: "Kadarius Singing — From the Treasured Archives | I Won’t Complain",
+    note: "",
+    more: true,
+  },
+  {
     id: "L8-84Z6uuak",
     title: "Jesus's Probable Causes of Death — Featuring Pastor Dee",
     note: "From the treasured archives",
