@@ -25,6 +25,9 @@ export default function VideoLightbox({
   autoplay?: boolean;
   onClose: () => void;
 }) {
+  const [useTikTok, setUseTikTok] = useState(false);
+  const isPrayer = id === "Ye2y3xw5wGU";
+  const showTikTok = isPrayer && useTikTok;
   const close = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -59,21 +62,38 @@ export default function VideoLightbox({
             Close ✕
           </button>
         </div>
+        {isPrayer && (
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-2 text-center text-base text-cream">
+            <span aria-live="polite">
+              {showTikTok ? "Tap Play, then unmute if needed." : "Stuck at 0:00?"}
+            </span>
+            <button
+              type="button"
+              onClick={() => setUseTikTok((current) => !current)}
+              className="rounded-sm bg-cream px-4 py-2 font-semibold text-maroon hover:bg-gold"
+            >
+              {showTikTok ? "Use YouTube" : "Play via TikTok"}
+            </button>
+          </div>
+        )}
         <div
+          style={isPrayer ? { maxHeight: "max(140px, calc(100dvh - 14rem))" } : undefined}
           className={`relative w-full overflow-hidden rounded-sm bg-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-4 ring-gold ${
-            aspect === "portrait" ? "aspect-[9/16]" : "aspect-video"
+            showTikTok ? "mx-auto max-w-sm aspect-[9/16]" : aspect === "portrait" ? "aspect-[9/16]" : "aspect-video"
           }`}
         >
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`}
-            title={title}
+            key={showTikTok ? "tiktok" : "youtube"}
+            src={showTikTok
+              ? "https://www.tiktok.com/player/v1/7722687638955658510?autoplay=0&loop=0&rel=0&controls=1&force_muted=0"
+              : `https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`}
+            title={showTikTok ? `${title} — TikTok` : title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             className="absolute inset-0 h-full w-full"
           />
         </div>
-        {/* YouTube refuses in-page playback for some videos (a music claim, for one); this always works. */}
         <a
           href={`https://www.youtube.com/watch?v=${id}`}
           target="_blank"
