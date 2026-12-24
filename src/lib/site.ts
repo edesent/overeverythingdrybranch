@@ -291,6 +291,13 @@ export const sermons: Sermon[] = [
   // Added 18 Dec 2026: four more public YouTube videos, listed under "More to watch" on /sermons.
   // The home page opens its sermon player on the one marked `feature`.
   {
+    id: "Ye2y3xw5wGU",
+    title: "Thank You for Another Day | A Soul-Stirring Prayer by the Late Elder Peter Sparks",
+    note: "Another Jewel from Our Treasure Archives",
+    disclaimer: "Pray with the late Elder Peter Sparks, co-founder of Christ Over Everything Ministry. Subscribe on YouTube for more from the ministry’s archives.",
+    more: true,
+  },
+  {
     id: "KITnc_17AqE",
     title: "Kadarius Singing — From the Treasured Archives | I Won’t Complain",
     note: "",
