@@ -12,6 +12,14 @@ export default function SermonsPage() {
   const here = sermons.filter((s) => s.here);
   const away = sermons.filter((s) => !s.here && !s.more);
   const more = sermons.filter((s) => s.more);
+  if (!sermons.some((s) => s.id === "dk8io5rWbyk")) {
+    more.push({
+      id: "dk8io5rWbyk",
+      title: "The Bible Uncovered · Episode 3",
+      note: "The Three Wise Men — What the Bible Never Said",
+      more: true,
+    });
+  }
 
   return (
     <>
@@ -79,6 +87,11 @@ function List({ items }: { items: Sermon[] }) {
               <h3 className="bill-line mt-4 text-[clamp(1.35rem,3.6vw,1.75rem)] text-ink">{s.title}</h3>
               {s.note && <p className="mt-1 text-xs uppercase tracking-[0.14em] text-rose-deep/80">{s.note}</p>}
             </>
+          )}
+          {s.id === "dk8io5rWbyk" && (
+            <a className="mt-2 inline-block font-semibold text-rose-deep underline" href="https://www.youtube.com/channel/UCXqdzPWeo4ojTJxz3jiJ7Vg?sub_confirmation=1">
+              Subscribe to Christ Over Everything Ministry on YouTube
+            </a>
           )}
           {s.disclaimer && (
             <p className="mt-2 border-l-4 border-gold pl-3 text-sm leading-relaxed text-ink/70">{s.disclaimer}</p>
