@@ -16,6 +16,7 @@ export default function VideoLightbox({
   title,
   aspect = "landscape",
   autoplay = false,
+  playbackHelp = false,
   onClose,
 }: {
   id: string;
@@ -23,9 +24,12 @@ export default function VideoLightbox({
   aspect?: "landscape" | "portrait";
   /** Defaults to false: the video opens paused until the viewer taps YouTube's Play button. */
   autoplay?: boolean;
+  playbackHelp?: boolean;
   onClose: () => void;
 }) {
   const [useTikTok, setUseTikTok] = useState(false);
+  const [standardPlayer, setStandardPlayer] = useState(false);
+  const playerHost = playbackHelp && standardPlayer ? "www.youtube.com" : "www.youtube-nocookie.com";
   const isPrayer = id === "Ye2y3xw5wGU";
   const showTikTok = isPrayer && useTikTok;
   const close = useRef<HTMLButtonElement>(null);
@@ -46,11 +50,12 @@ export default function VideoLightbox({
     <div
       role="dialog"
       aria-modal="true"
+      style={playbackHelp ? { overflowY: "auto" } : undefined}
       aria-label={title}
       onClick={onClose}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(30,6,10,0.88)] p-4 backdrop-blur-sm sm:p-8"
     >
-      <div className={aspect === "portrait" ? "w-full max-w-sm" : "w-full max-w-5xl"} onClick={(e) => e.stopPropagation()}>
+      <div className={aspect === "portrait" ? "w-full max-w-sm" : playbackHelp ? "my-auto w-full max-w-5xl" : "w-full max-w-5xl"} onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between gap-4">
           <p className="display min-w-0 truncate text-[clamp(1.1rem,3vw,1.6rem)] text-cream">{title}</p>
           <button
@@ -83,10 +88,10 @@ export default function VideoLightbox({
           }`}
         >
           <iframe
-            key={showTikTok ? "tiktok" : "youtube"}
+            key={showTikTok ? "tiktok" : playerHost}
             src={showTikTok
               ? "https://www.tiktok.com/player/v1/7722687638955658510?autoplay=0&loop=0&rel=0&controls=1&force_muted=0"
-              : `https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`}
+              : `https://${playerHost}/embed/${id}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1${playbackHelp ? "&controls=1" : ""}`}
             title={showTikTok ? `${title} — TikTok` : title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -94,6 +99,20 @@ export default function VideoLightbox({
             className="absolute inset-0 h-full w-full"
           />
         </div>
+        {playbackHelp && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-base text-cream">
+            <p aria-live="polite">
+              {standardPlayer ? "Standard YouTube player selected. Press Play." : "Press Play in the video. Stuck at 0:00?"}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStandardPlayer((current) => !current)}
+              className="min-h-11 rounded-sm bg-cream px-4 py-2 font-semibold text-maroon hover:bg-gold"
+            >
+              {standardPlayer ? "Use privacy-enhanced player" : "Try standard YouTube player"}
+            </button>
+          </div>
+        )}
         <a
           href={`https://www.youtube.com/watch?v=${id}`}
           target="_blank"
@@ -115,6 +134,7 @@ export function VideoButton({
   title,
   aspect = "landscape",
   autoplay = false,
+  playbackHelp = false,
   className,
   children,
 }: {
@@ -122,6 +142,7 @@ export function VideoButton({
   title: string;
   aspect?: "landscape" | "portrait";
   autoplay?: boolean;
+  playbackHelp?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -132,7 +153,7 @@ export function VideoButton({
         {children}
       </button>
       {open && (
-        <VideoLightbox id={id} title={title} aspect={aspect} autoplay={autoplay} onClose={() => setOpen(false)} />
+        <VideoLightbox id={id} title={title} aspect={aspect} autoplay={autoplay} playbackHelp={playbackHelp} onClose={() => setOpen(false)} />
       )}
     </>
   );
