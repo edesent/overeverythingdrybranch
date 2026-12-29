@@ -5,8 +5,15 @@ import { church, events, pastor, sermons } from "@/lib/site";
 import { fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
 
 export const metadata: Metadata = {
-  title: "End of Year Revival",
-  description: `The End of Year Revival at ${church.name}, ${church.city}, Georgia.`,
+  title: { absolute: "Revival | Christ Over Everything Ministry, Dry Branch GA" },
+  description: "Revival at Christ Over Everything Ministry in Dry Branch, Georgia — singing first, then the Word. See dates and visiting preachers.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Revival | Christ Over Everything Ministry, Dry Branch GA",
+    description: "Revival at Christ Over Everything Ministry in Dry Branch, Georgia — singing first, then the Word. See dates and visiting preachers.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 /**
