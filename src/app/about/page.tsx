@@ -3,8 +3,15 @@ import Link from "next/link";
 import { church, pastor, statementOfFaith } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `${pastor.styled} founded ${church.name} in ${church.founded}. Their story and what they believe.`,
+  title: { absolute: "About Pastor Dee | Christ Over Everything Ministry" },
+  description: "Pastor Dee founded Christ Over Everything Ministry in Dry Branch in 2019. We have come this far by faith — our story, our faith, The Restoration Project.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "About Pastor Dee | Christ Over Everything Ministry",
+    description: "Pastor Dee founded Christ Over Everything Ministry in Dry Branch in 2019. We have come this far by faith — our story, our faith, The Restoration Project.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 export default function AboutPage() {

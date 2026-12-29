@@ -4,8 +4,15 @@ import { VideoButton } from "@/components/VideoLightbox";
 import { church, pastor, sermons, type Sermon } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sermons",
-  description: `Sermons from ${pastor.styled} and guests at ${church.name}, ${church.city}, Georgia.`,
+  title: { absolute: "Sermons by Pastor Dee | Christ Over Everything Ministry" },
+  description: "Watch Pastor Dee's sermons and teachings from Christ Over Everything Ministry — start with Start Here on YouTube, Dry Branch, Georgia.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Sermons by Pastor Dee | Christ Over Everything Ministry",
+    description: "Watch Pastor Dee's sermons and teachings from Christ Over Everything Ministry — start with Start Here on YouTube, Dry Branch, Georgia.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 export default function SermonsPage() {
@@ -31,6 +38,9 @@ export default function SermonsPage() {
             Every one is from the ministry’s own YouTube channel or Facebook page, under the titles she gave it — choose a video,
             then press Play in the player. You can also watch directly on YouTube.
           </p>
+          <a href="https://www.youtube.com/playlist?list=PLMqRcRnVtZ1k" className="display mt-6 inline-block rounded-sm bg-rose-deep px-7 py-3 text-[20px] text-cream transition-colors hover:bg-ink">
+            Start Here on YouTube
+          </a>
         </div>
       </section>
 

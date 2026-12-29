@@ -4,8 +4,15 @@ import { ContactForm, PrayerForm } from "@/components/Forms";
 import { church, pastor } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: `Send a prayer request or a message to ${church.name} in ${church.city}, Georgia.`,
+  title: { absolute: "Contact & Prayer Requests | Christ Over Everything Ministry" },
+  description: "Send a prayer request or message to Pastor Dee and Christ Over Everything Ministry, Dry Branch, Georgia. We would love to hear from you.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Contact & Prayer Requests | Christ Over Everything Ministry",
+    description: "Send a prayer request or message to Pastor Dee and Christ Over Everything Ministry, Dry Branch, Georgia. We would love to hear from you.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 export default function ContactPage() {

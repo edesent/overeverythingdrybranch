@@ -3,8 +3,15 @@ import Phone from "@/components/Phone";
 import { church, giving, restorationProject } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Giving",
-  description: `How to give to ${church.name} in ${church.city}, Georgia.`,
+  title: { absolute: "Give | The Restoration Project — Christ Over Everything Ministry" },
+  description: "Support The Restoration Project and Strong Minds, Strong Hearts youth curriculum. Give securely on Zeffy or Cash App to Christ Over Everything Ministry.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Give | The Restoration Project — Christ Over Everything Ministry",
+    description: "Support The Restoration Project and Strong Minds, Strong Hearts youth curriculum. Give securely on Zeffy or Cash App to Christ Over Everything Ministry.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 export default function GivePage() {
@@ -49,9 +56,10 @@ export default function GivePage() {
         </p>
 
         <div className="mt-12 border-l-4 border-rose bg-cream p-6">
-          <h2 className="display text-[clamp(1.5rem,4vw,2.1rem)] text-ink">Online giving platform</h2>
+          <h2 className="display text-[clamp(1.5rem,4vw,2.1rem)] text-ink">The Restoration Project</h2>
+          <h3 className="mt-2 text-xl font-semibold text-rose-deep">Strong Minds, Strong Hearts</h3>
           <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/80">
-            Give online through {restorationProject.label}.
+            Support the youth curriculum of The Restoration Project, helping children build social, emotional and mental wellness as the program pilots in Macon. Give securely online through Zeffy.
           </p>
           <a
             href={restorationProject.url}

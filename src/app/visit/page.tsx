@@ -5,8 +5,15 @@ import { church, events, pastor, scheduleConfirmed, services } from "@/lib/site"
 import { fmtDay, fmtTime, nowInChurch, upcoming } from "@/lib/schedule";
 
 export const metadata: Metadata = {
-  title: "Visit",
-  description: `Service times, directions and what to expect at ${church.name} in ${church.city}, Georgia.`,
+  title: { absolute: "Visit Us | Christ Over Everything Ministry, Dry Branch GA" },
+  description: "Sunday worship 10am, Bible study Thursdays 7pm, prayer call Saturdays 9pm. 5600 Bullard Road, Dry Branch, GA. All are welcome.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Visit Us | Christ Over Everything Ministry, Dry Branch GA",
+    description: "Sunday worship 10am, Bible study Thursdays 7pm, prayer call Saturdays 9pm. 5600 Bullard Road, Dry Branch, GA. All are welcome.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
 };
 
 export default function VisitPage() {
