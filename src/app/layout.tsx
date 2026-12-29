@@ -72,6 +72,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Metricool website analytics — official ministry domain only. */}
+        <script dangerouslySetInnerHTML={{ __html: "if ([\"www.christovereverythingministry.com\",\"christovereverythingministry.com\"].includes(location.hostname)) {function loadScript(a){var b=document.getElementsByTagName(\"head\")[0],c=document.createElement(\"script\");c.type=\"text/javascript\",c.src=\"https://tracker.metricool.com/resources/be.js\",c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:\"665f688928c3a10404ccbe8012f88ea9\"})});}" }} />
       </head>
       <body>
         <Header />
