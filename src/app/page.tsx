@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Banner from "@/components/Banner";
@@ -11,11 +12,24 @@ import {
   heroPoster,
   latestShort,
   pastor,
+  restorationProject,
   scheduleConfirmed,
   sermons,
   services,
 } from "@/lib/site";
 import { eventsOn, fmtDay, fmtTime, nowInChurch } from "@/lib/schedule";
+
+export const metadata: Metadata = {
+  title: { absolute: "Christ Over Everything Ministry | Dry Branch, Georgia" },
+  description: "Worship Sundays 10am in Dry Branch. Hear Pastor Dee, watch sermons, and support The Restoration Project — Strong Minds, Strong Hearts youth curriculum, piloting in Macon.",
+  openGraph: {
+    type: "website",
+    siteName: "Christ Over Everything Ministry",
+    title: "Christ Over Everything Ministry | Dry Branch, Georgia",
+    description: "Worship Sundays 10am in Dry Branch. Hear Pastor Dee, watch sermons, and support The Restoration Project — Strong Minds, Strong Hearts youth curriculum, piloting in Macon.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Christ Over Everything Ministry, Dry Branch, Georgia" }],
+  },
+};
 
 /**
  * The home page opens on the church building beside their banner — Pastor
@@ -291,9 +305,18 @@ export default function Home() {
           </p>
           <p className="mt-4 text-[1.05rem] leading-relaxed text-ink/80">
             You can also give right now by Cash App — <span className="time">$ProphetessDee</span> — just note what
-            you’d like your gift used toward. An official Christ Over Everything online giving platform is on the way,
-            expected in late November 2026.
+            you’d like your gift used toward.
           </p>
+          <div className="mt-8 border-t-2 border-gold pt-6">
+            <h3 className="display text-[clamp(1.6rem,4vw,2.4rem)] text-ink">The Restoration Project</h3>
+            <h4 className="mt-2 text-xl font-semibold text-rose-deep">Strong Minds, Strong Hearts</h4>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-ink/80">
+              Support the youth curriculum of The Restoration Project, helping children build social, emotional and mental wellness as the program pilots in Macon.
+            </p>
+            <a href={restorationProject.url} className="display mt-5 inline-block rounded-sm bg-rose-deep px-7 py-3 text-[20px] text-cream transition-colors hover:bg-ink">
+              Give securely on Zeffy
+            </a>
+          </div>
           <Link
             href="/give"
             className="display mt-6 inline-block text-[20px] text-rose-deep underline underline-offset-[6px]"
