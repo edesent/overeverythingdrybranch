@@ -350,3 +350,23 @@ export const nav: { href: string; label: string; short: string }[] = [
   { href: "/about", label: "About", short: "About" },
   { href: "/contact", label: "Contact", short: "Contact" },
 ];
+
+/**
+ * TikTok-to-YouTube trailer destinations.
+ * Keep the public YouTube IDs and campaign labels together so TikTok and the ministry
+ * trailer landing page use the same verified destinations.
+ */
+export const tiktokYouTubeTrailers = [
+  {
+    id: "6shaGCGaQpo",
+    title: "What Couldn’t Herod Control? | The Bible Uncovered — Episode 2",
+    note: "Watch the full trailer, then continue to Episode 2 on YouTube.",
+    campaign: "tbu-ep2-r01",
+  },
+  {
+    id: "Blgf-zO2AhY",
+    title: "Would You Trust Herod? | The Bible Uncovered — Episode 2",
+    note: "Watch the full trailer, then continue to Episode 2 on YouTube.",
+    campaign: "tbu-ep2-r02",
+  },
+] as const;
